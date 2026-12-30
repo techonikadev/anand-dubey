@@ -22,6 +22,17 @@ class SeoTest extends TestCase
         ];
     }
 
+    public function test_pages_link_existing_favicon_assets(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        foreach (['favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'site.webmanifest'] as $file) {
+            $this->assertStringContainsString('href="'.asset($file).'"', $html);
+            $this->assertFileExists(public_path($file));
+            $this->assertGreaterThan(0, filesize(public_path($file)));
+        }
+    }
+
     #[DataProvider('indexablePages')]
     public function test_pages_render_unique_meta_canonical_and_structured_data(string $path, string $route, string $pageType): void
     {

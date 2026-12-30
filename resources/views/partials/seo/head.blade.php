@@ -20,7 +20,10 @@
 <meta name="twitter:image" content="{{ $seo->imageUrl() }}">
 <meta name="twitter:image:alt" content="{{ $seo->imageAlt() }}">
 
-<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+<link rel="icon" type="image/png" href="{{ asset('favicon-96x96.png') }}" sizes="96x96">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}" sizes="180x180">
+<link rel="manifest" href="{{ asset('site.webmanifest') }}">
 <link rel="alternate" type="text/plain" href="{{ route('llms') }}" title="LLM-readable site summary">
 
 <script type="application/ld+json">{!! $seo->jsonLd() !!}</script>
