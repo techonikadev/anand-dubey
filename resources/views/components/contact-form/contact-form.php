@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Log;
+use App\Models\Enquiry;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
@@ -27,7 +27,7 @@ new class extends Component
     {
         $enquiry = $this->validate();
 
-        Log::info('Website enquiry received', $enquiry);
+        Enquiry::create($enquiry);
 
         $this->reset('name', 'email', 'organisation', 'message');
         $this->topic = 'speaking';

@@ -3,12 +3,14 @@
 namespace Tests\Feature;
 
 use App\Support\Profile;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_page_renders_profile_sections(): void
     {
         $this->get('/')
@@ -85,8 +87,6 @@ class HomePageTest extends TestCase
 
     public function test_contact_form_accepts_a_valid_enquiry(): void
     {
-        Log::spy();
-
         Livewire::test('contact-form')
             ->set('name', 'Priya Shah')
             ->set('email', 'priya@example.com')
@@ -97,6 +97,6 @@ class HomePageTest extends TestCase
             ->assertSet('sent', true)
             ->assertSet('name', '');
 
-        Log::shouldHaveReceived('info')->once();
+        $this->assertDatabaseHas('enquiries', ['email' => 'priya@example.com', 'topic' => 'speaking']);
     }
 }

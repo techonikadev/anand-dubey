@@ -35,7 +35,7 @@
             <fieldset class="mt-6">
                 <legend class="label-sm text-on-surface/70">Topic</legend>
                 <div class="mt-3 flex flex-wrap gap-2">
-                    @foreach (['speaking' => 'Speaking invitation', 'media' => 'Media & podcasts', 'industry' => 'Laundry industry', 'collaboration' => 'Collaboration & NAVUDYAM', 'other' => 'Other'] as $value => $label)
+                    @foreach (\App\Models\Enquiry::TOPICS as $value => $label)
                         <label wire:key="topic-{{ $value }}" class="cursor-pointer">
                             <input type="radio" wire:model.live="topic" value="{{ $value }}" class="peer sr-only">
                             <span class="chip border border-transparent transition-colors peer-checked:bg-secondary peer-checked:text-tertiary peer-focus-visible:border-primary hover:border-secondary">{{ $label }}</span>
