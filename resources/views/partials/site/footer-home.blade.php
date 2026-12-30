@@ -8,7 +8,7 @@
         {{-- Brand --}}
         <div class="flex flex-col items-center py-20 text-center md:py-[100px]">
             <a href="#top" class="text-[22px] font-normal uppercase tracking-[5.5px] text-tertiary md:text-[28px]">Anand Dubey</a>
-            <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Traditional Industries. Extraordinary Possibilities. Industry leader, laundry expert, speaker and mentor.</p>
+            <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Traditional Industries. Extraordinary Possibilities. Commercial Laundry · Traditional Businesses · Mentorship.</p>
         </div>
 
         {{-- Navigation --}}
@@ -16,7 +16,7 @@
             <ul class="flex flex-wrap items-center justify-center gap-y-3">
                 @foreach ($footerLinks as $label => $href)
                     <li wire:key="footer-nav-{{ $label }}" class="flex items-center">
-                        <a href="{{ $href }}" class="px-5 text-sm font-normal uppercase tracking-[0.08em] text-tertiary/85 transition-colors hover:text-primary md:px-7">{{ $label }}</a>
+                        <a href="{{ $href }}" @unless (str_starts_with($href, url('/'))) target="_blank" rel="noopener noreferrer" @endunless class="px-5 text-sm font-normal uppercase tracking-[0.08em] text-tertiary/85 transition-colors hover:text-primary md:px-7">{{ $label }}</a>
                         @unless ($loop->last)
                             <span aria-hidden="true" class="h-4 w-px bg-tertiary/15"></span>
                         @endunless

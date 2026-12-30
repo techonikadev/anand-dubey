@@ -6,7 +6,7 @@
     $navItems = collect($navigation)->map(function (string $href, string $label) use ($pageUrl): array {
         [$path, $section] = array_pad(explode('#', $href, 2), 2, '');
 
-        return ['label' => $label, 'href' => $href, 'active' => $path === $pageUrl ? "active === '{$section}'" : 'false'];
+        return ['label' => $label, 'href' => $href, 'external' => ! str_starts_with($href, url('/')), 'active' => $path === $pageUrl ? "active === '{$section}'" : 'false'];
     })->values();
     $spySections = collect($navigation)
         ->filter(fn (string $href): bool => str_starts_with($href, $pageUrl.'#'))
@@ -38,6 +38,7 @@
                 <li wire:key="nav-{{ $item['label'] }}">
                     <a
                         href="{{ $item['href'] }}"
+                        @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif
                         :class="{ '!text-primary': {{ $item['active'] }} }"
                         class="text-[15px] font-medium text-tertiary transition-colors hover:text-primary"
                     >{{ $item['label'] }}</a>
@@ -59,9 +60,9 @@
     {{-- Mobile menu --}}
     <div x-show="open" x-cloak x-collapse class="border-t border-tertiary/10 lg:hidden">
         <ul class="flex flex-col px-5 py-3">
-            @foreach ($navigation as $label => $href)
-                <li wire:key="mobile-nav-{{ $label }}" class="border-b border-tertiary/10">
-                    <a href="{{ $href }}" @click="open = false" class="block py-4 text-[15px] font-medium">{{ $label }}</a>
+            @foreach ($navItems as $item)
+                <li wire:key="mobile-nav-{{ $item['label'] }}" class="border-b border-tertiary/10">
+                    <a href="{{ $item['href'] }}" @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif @click="open = false" class="block py-4 text-[15px] font-medium">{{ $item['label'] }}</a>
                 </li>
             @endforeach
             <li>

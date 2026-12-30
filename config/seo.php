@@ -23,7 +23,7 @@ return [
 
     'site_name' => 'Anand Dubey',
 
-    'site_description' => 'Official website of Anand Dubey, industry leader, laundry expert, speaker and mentor.',
+    'site_description' => 'Official website of Anand Dubey: commercial laundry, traditional businesses and mentorship.',
 
     'locale' => 'en_IN',
 
@@ -41,8 +41,8 @@ return [
     'pages' => [
 
         'home' => [
-            'title' => 'Anand Dubey | Laundry Industry Leader, Speaker and Mentor',
-            'description' => 'Industry leader and laundry expert who has helped build India’s organised laundry sector since 2014. Explore his journey, expertise and press coverage.',
+            'title' => 'Anand Dubey | Commercial Laundry, Traditional Businesses, Mentorship',
+            'description' => 'Commercial laundry, traditional businesses and mentorship: helping build India’s organised laundry sector since 2014. Explore his journey, expertise and press coverage.',
             'with_employer' => false,
         ],
 
@@ -100,9 +100,9 @@ return [
     'person' => [
         'name' => 'Anand Dubey',
         'image' => 'images/gallery/portrait-studio.webp',
-        'description' => 'Anand Dubey is an Indian industry leader, laundry expert, speaker and mentor. He has worked in India’s laundry industry since 2014 and today serves as Country Head, India and South Asia at JENSEN Group.',
-        'description_without_employer' => 'Anand Dubey is an Indian industry leader, laundry expert, speaker and mentor who has helped build India’s organised laundry industry since 2014.',
-        'disambiguating_description' => 'Indian laundry industry leader, speaker and mentor from Bhadohi, Uttar Pradesh.',
+        'description' => 'Anand Dubey is an Indian business leader working across commercial laundry, traditional businesses and mentorship. He has worked in India’s laundry industry since 2014 and today serves as Country Head, India and South Asia at JENSEN Group.',
+        'description_without_employer' => 'Anand Dubey is an Indian business leader working across commercial laundry, traditional businesses and mentorship who has helped build India’s organised laundry industry since 2014.',
+        'disambiguating_description' => 'Indian commercial laundry leader, traditional businesses advisor and mentor from Bhadohi, Uttar Pradesh.',
         'job_title' => 'Country Head, India and South Asia',
         'employer' => ['name' => 'JENSEN Group', 'url' => 'https://www.jensen-group.com/'],
         'nationality' => 'India',

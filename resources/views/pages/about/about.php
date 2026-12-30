@@ -37,7 +37,7 @@ new class extends Component
                 ['id' => 'industrial', 'title' => 'Industrial leadership', 'body' => 'In June 2025 I joined JENSEN Group as Country Head – India & South Asia, connecting global industrial laundry technology with the needs of the Indian market.'],
                 ['id' => 'world', 'title' => 'The world as my classroom', 'body' => 'Travelling across 33 countries has shown me different cultures, industries and ways of doing business. Every conversation has challenged an assumption.'],
                 ['id' => 'student', 'title' => 'A student again', 'body' => 'Learning has no retirement age. In my forties I returned to formal education through the CXO Global Leadership programme at IIM Udaipur, and later spoke at IIM Sambalpur.'],
-                ['id' => 'navudyam', 'title' => 'Giving back through NAVUDYAM', 'body' => 'Through NAVUDYAM — Learn. Connect. Grow. — I aim to connect professionals, educators and entrepreneurs with young people from small towns and rural India.'],
+                ['id' => 'navudyam', 'title' => 'Giving back through NAVUDYAM', 'body' => 'Through NAVUDYAM — Learn. Connect. Grow. — I aim to connect professionals, educators and entrepreneurs with young people from small towns and rural India.', 'link' => ['url' => Profile::NAVUDYAM, 'label' => 'Visit navudyam.com']],
             ],
 
             'expertise' => [

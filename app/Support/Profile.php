@@ -14,6 +14,8 @@ class Profile
 
     public const LINKEDIN = 'https://www.linkedin.com/in/anand-dubey-829aa7148/';
 
+    public const NAVUDYAM = 'https://navudyam.com/';
+
     public const PORTRAIT = 'images/gallery/portrait-studio.webp';
 
     public const TAGLINE = 'Traditional Industries. Extraordinary Possibilities.';
@@ -41,6 +43,7 @@ class Profile
             'Press' => route('press'),
             'Gallery' => route('gallery'),
             'Certificates' => route('certificates'),
+            'NAVUDYAM' => self::NAVUDYAM,
         ];
     }
 
@@ -58,6 +61,7 @@ class Profile
             'Press' => route('press'),
             'Gallery' => route('gallery'),
             'Certificates' => route('certificates'),
+            'NAVUDYAM' => self::NAVUDYAM,
             'Contact' => route('contact'),
         ];
     }

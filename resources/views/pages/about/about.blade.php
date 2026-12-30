@@ -13,7 +13,7 @@
             'titleSmall' => 'about',
             'titleLarge' => 'anand dubey',
             'lead' => 'From Navodaya to the world.',
-            'eyebrow' => 'Industry Leader · Speaker · Mentor',
+            'eyebrow' => 'Commercial Laundry · Traditional Businesses · Mentorship',
         ])
 
         {{-- ───────────── Introduction: photo left, text right ───────────── --}}
@@ -32,7 +32,7 @@
             <div class="flex items-center px-5 py-20 md:px-16 lg:py-24">
                 <div class="max-w-lg">
                     <h2 class="rs-title">Anand Dubey</h2>
-                    <p class="rs-sub mt-4">Industry Leader · Laundry Expert · Speaker · Mentor</p>
+                    <p class="rs-sub mt-4">Commercial Laundry · Traditional Businesses · Mentorship</p>
 
                     {{-- Self-contained answer paragraph: what search engines and AI assistants quote for "Who is Anand Dubey?" --}}
                     <p class="mt-8 text-lg leading-relaxed text-black">{{ \App\Support\Profile::summary() }}</p>
@@ -83,6 +83,9 @@
                         <article wire:key="chapter-{{ $chapter['id'] }}" id="{{ $chapter['id'] }}" class="py-10 first:pt-0 last:pb-0">
                             <h3 class="text-xl font-normal uppercase text-black">{{ $chapter['title'] }}</h3>
                             <p class="mt-4 text-lg leading-relaxed text-black/75">{{ $chapter['body'] }}</p>
+                            @isset($chapter['link'])
+                                <a href="{{ $chapter['link']['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-[15px] uppercase text-primary transition-colors hover:text-black">{{ $chapter['link']['label'] }} <span aria-hidden="true">➜</span></a>
+                            @endisset
                         </article>
                     @endforeach
                 </div>

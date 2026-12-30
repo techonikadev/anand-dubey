@@ -21,11 +21,11 @@
             <div class="mx-auto flex min-h-[460px] max-w-[1200px] items-end px-5 pb-12 pt-32 md:min-h-[500px] md:items-center md:px-10 md:py-16 lg:min-h-[560px]">
                 <div class="max-w-xl transition duration-1000 ease-out" :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">
                     <h1 class="font-hero font-normal lowercase text-tertiary">
-                        <span class="block text-[clamp(2.25rem,4vw,3.5rem)] leading-none tracking-[-0.05em]">laundry is</span>
-                        <span class="block text-[clamp(4rem,8.5vw,6.875rem)] leading-[0.95] tracking-[-0.045em] text-[#eefaff]">an industry</span>
+                        <span class="block text-[clamp(2.25rem,4vw,3.5rem)] leading-none tracking-[-0.05em]">Traditional industries</span>
+                        <span class="block text-[clamp(4rem,8.5vw,6.875rem)] leading-[0.95] tracking-[-0.045em] text-[#eefaff]">extraordinary possibilities</span>
                     </h1>
 
-                    <p class="mt-6 max-w-[26rem] text-lg leading-snug text-tertiary md:text-xl">For 20+ years I’ve helped India turn everyday laundry into an organised, sustainable business.</p>
+                    <p class="mt-6 max-w-[26rem] text-lg leading-snug text-tertiary md:text-xl">For 20+ years I’ve helped India turn commerical laundry into an organised, sustainable business.</p>
 
                     <p class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/70"> Anand Dubey</p>
                 </div>
@@ -62,7 +62,7 @@
             <div class="flex items-center px-5 py-20 md:px-16 lg:py-24">
                 <div class="max-w-lg">
                     <h2 class="rs-title">Anand Dubey</h2>
-                    <p class="rs-sub mt-4">Laundry Expert · Speaker · Industry Builder</p>
+                    <p class="rs-sub mt-4">Commercial Laundry · Traditional Businesses · Mentorship</p>
 
                     <div class="mt-8 space-y-5 text-lg leading-relaxed text-black">
                         <p>For over 20 years, Anand has helped turn laundry in India from roadside ironing into an organised industry  from early self-service laundromats to 5,000+ retail stores.</p>
