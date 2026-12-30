@@ -29,6 +29,24 @@ class Profile
     }
 
     /**
+     * Social profiles shown as icons in the footer. Platforms without a URL yet are hidden.
+     *
+     * @return list<array{platform: string, label: string, url: string}>
+     */
+    public static function socialLinks(): array
+    {
+        $profiles = [
+            ['platform' => 'facebook', 'label' => 'Facebook', 'url' => null],
+            ['platform' => 'instagram', 'label' => 'Instagram', 'url' => null],
+            ['platform' => 'x', 'label' => 'X', 'url' => null],
+            ['platform' => 'youtube', 'label' => 'YouTube', 'url' => null],
+            ['platform' => 'linkedin', 'label' => 'LinkedIn', 'url' => self::LINKEDIN],
+        ];
+
+        return array_values(array_filter($profiles, fn (array $profile): bool => filled($profile['url'])));
+    }
+
+    /**
      * Header links used by every page (the home header adds its own Contact link).
      *
      * @return array<string, string>
@@ -80,7 +98,6 @@ class Profile
             'Countries explored' => '33',
             'Expertise' => 'Retail, commercial, industrial & sustainable laundry',
             'Education' => 'JNV Gyanpur · MBA · CXO Global Leadership, IIM Udaipur',
-            'Hometown' => 'Purebadal, Bhadohi (Uttar Pradesh)',
         ];
     }
 
@@ -89,7 +106,7 @@ class Profile
      */
     public static function brands(): array
     {
-        return ['Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'Speed Queen', 'UClean', 'Washeteria'];
+        return ['d line', 'Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'JENSEN'];
     }
 
     /**

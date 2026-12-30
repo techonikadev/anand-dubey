@@ -9,6 +9,32 @@
         <div class="flex flex-col items-center py-20 text-center md:py-[100px]">
             <a href="#top" class="font-hero text-[22px] font-medium tracking-[-0.02em] text-tertiary md:text-[28px]">anand dubey<span class="text-primary">.</span></a>
             <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Traditional Industries. Extraordinary Possibilities. Commercial Laundry · Traditional Businesses · Mentorship.</p>
+
+            <ul class="mt-8 flex items-center gap-3" aria-label="Social media">
+                @foreach (\App\Support\Profile::socialLinks() as $social)
+                    <li wire:key="footer-social-{{ $social['platform'] }}">
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer me" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}" class="flex size-10 items-center justify-center rounded-full border border-tertiary/15 text-tertiary/80 transition-colors hover:border-primary hover:text-primary">
+                            @switch($social['platform'])
+                                @case('facebook')
+                                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+                                    @break
+                                @case('instagram')
+                                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg>
+                                    @break
+                                @case('x')
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+                                    @break
+                                @case('youtube')
+                                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg>
+                                    @break
+                                @case('linkedin')
+                                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+                                    @break
+                            @endswitch
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </div>
 
         {{-- Navigation --}}
@@ -28,7 +54,6 @@
         {{-- Bottom line --}}
         <div class="flex flex-col items-center gap-4 border-t border-tertiary/10 py-8 text-xs uppercase tracking-[0.1em] text-tertiary/40 sm:flex-row sm:justify-between">
             <span>© {{ now()->year }} Anand Dubey</span>
-            <a href="{{ \App\Support\Profile::LINKEDIN }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-tertiary">LinkedIn ↗</a>
             <a href="#top" class="transition-colors hover:text-tertiary">Back to top ↑</a>
         </div>
     </div>

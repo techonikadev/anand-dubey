@@ -124,6 +124,15 @@ class SitePagesTest extends TestCase
         }
     }
 
+    public function test_footer_shows_social_icons_only_for_profiles_with_a_url(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('aria-label="Social media"', false)
+            ->assertSee('href="'.Profile::LINKEDIN.'" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn"', false)
+            ->assertDontSee('aria-label="Facebook"', false);
+    }
+
     public function test_header_and_footer_link_to_navudyam_in_a_new_tab(): void
     {
         foreach (['/', '/about', '/press', '/gallery', '/certificates', '/contact'] as $path) {

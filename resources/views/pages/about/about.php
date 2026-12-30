@@ -26,7 +26,6 @@ new class extends Component
                 'Current role' => 'Country Head – India & South Asia, JENSEN Group',
                 'Laundry industry' => 'Since 2014',
                 'Countries explored' => '33',
-                'Hometown' => 'Purebadal, Bhadohi (Uttar Pradesh)',
             ],
             'brands' => Profile::brands(),
             'quote' => ['text' => 'भ्रमण से भ्रम दूर होता है।', 'translation' => 'Travel removes misconceptions.'],
