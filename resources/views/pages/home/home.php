@@ -33,9 +33,9 @@ new class extends Component
             'articles' => array_slice(Profile::media(), 1),
 
             'expertise' => [
-                ['title' => 'Retail laundry', 'body' => 'Store formats and franchise models behind India’s organised laundry chains.'],
-                ['title' => 'Industrial laundry', 'body' => 'Automated plants for hotels, hospitals and Indian Railways.'],
-                ['title' => 'Sustainability', 'body' => 'Less water, energy and chemistry per kilo — without losing the finish.'],
+                ['title' => 'Commercial laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem.'],
+                ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them.'],
+                ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers, plus education and mentorship for students from small towns and rural India through NAVUDYAM.'],
             ],
         ];
     }

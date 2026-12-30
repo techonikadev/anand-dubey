@@ -79,7 +79,7 @@
         <section id="expertise" class="bg-sand">
             <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
                 <h2 class="rs-title">What I Do</h2>
-                <p class="rs-sub mt-4">Commercial, retail and industrial laundry</p>
+                <p class="rs-sub mt-4">Commercial laundry, traditional industries and mentorship</p>
 
                 <div class="mt-16 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
                     @foreach ($expertise as $item)
@@ -217,8 +217,8 @@
         {{-- ───────────── Contact ───────────── --}}
         <section id="contact" class="bg-sand">
             <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
-                <h2 class="rs-title">Let’s Talk Laundry</h2>
-                <p class="rs-sub mt-4">Planning a laundry business or upgrade? Start here.</p>
+                <h2 class="rs-title">Let’s Talk Laundry and Traditional Business</h2>
+                <p class="rs-sub mt-4">Planning a laundry venture or growing a traditional business? Start here.</p>
                 <button type="button" @click="$dispatch('open-contact')" class="rs-btn mt-10">Get in touch <span aria-hidden="true">➜</span></button>
             </div>
         </section>

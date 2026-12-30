@@ -41,9 +41,9 @@ new class extends Component
             ],
 
             'expertise' => [
-                ['title' => 'Laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry — and the future of the Indian laundry ecosystem.'],
-                ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions — and the opportunities hidden inside them.'],
-                ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers.'],
+                ['title' => 'Commercial laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem.'],
+                ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them.'],
+                ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers, plus education and mentorship for students from small towns and rural India through NAVUDYAM.'],
             ],
 
             'questions' => [
