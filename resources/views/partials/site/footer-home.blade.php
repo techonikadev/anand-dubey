@@ -7,7 +7,7 @@
     <div class="mx-auto max-w-[1200px] px-5 md:px-[50px]">
         {{-- Brand --}}
         <div class="flex flex-col items-center py-20 text-center md:py-[100px]">
-            <a href="#top" class="text-[22px] font-normal uppercase tracking-[5.5px] text-tertiary md:text-[28px]">Anand Dubey</a>
+            <a href="#top" class="font-hero text-[22px] font-medium tracking-[-0.02em] text-tertiary md:text-[28px]">anand dubey<span class="text-primary">.</span></a>
             <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Traditional Industries. Extraordinary Possibilities. Commercial Laundry · Traditional Businesses · Mentorship.</p>
         </div>
 
