@@ -35,6 +35,11 @@
                             </a>
                         </li>
                         <li>
+                            <a href="mailto:{{ \App\Support\Profile::EMAIL }}" class="flex items-center justify-between gap-4 py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
+                                <span>Connect on mail <span class="mt-1 block text-sm normal-case text-black/60">{{ \App\Support\Profile::EMAIL }}</span></span> <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('certificates') }}" class="flex items-center justify-between py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
                                 Certificates &amp; awards <span aria-hidden="true">➜</span>
                             </a>

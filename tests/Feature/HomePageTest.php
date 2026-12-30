@@ -18,6 +18,8 @@ class HomePageTest extends TestCase
             ->assertSeeLivewire('pages::home')
             ->assertSeeLivewire('contact-form')
             ->assertSee('Traditional industries')
+            ->assertSee('The next big business idea may already exist around us. We just need to look at it differently.')
+            ->assertSee('images/gallery/iim-sambalpur-recognition.webp')
             ->assertSee('extraordinary possibilities')
             ->assertSee('images/home-hero-1920.webp')
             ->assertSee('images/home-hero-1024.webp')

@@ -214,6 +214,22 @@
         {{-- ───────────── Gallery ───────────── --}}
         @include('partials.gallery', ['label' => 'Gallery', 'moreUrl' => route('gallery')])
 
+        {{-- ───────────── Big idea quote ───────────── --}}
+        <section class="relative isolate overflow-hidden bg-secondary text-tertiary">
+            <img
+                src="{{ asset('images/gallery/iim-sambalpur-recognition.webp') }}"
+                alt=""
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="absolute inset-0 -z-10 size-full object-cover opacity-30"
+            >
+            <figure class="mx-auto max-w-[1000px] px-5 py-28 text-center md:px-10 md:py-40">
+                <blockquote class="text-[28px] font-light leading-[1.3] md:text-[40px]">“{{ $bigIdeaQuote }}”</blockquote>
+                <figcaption class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/60">Anand Dubey</figcaption>
+            </figure>
+        </section>
+
         {{-- ───────────── Contact ───────────── --}}
         <section id="contact" class="bg-sand">
             <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">

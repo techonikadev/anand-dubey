@@ -93,6 +93,8 @@ class SitePagesTest extends TestCase
             ->assertSeeLivewire('pages::contact')
             ->assertSeeLivewire('contact-form')
             ->assertSee('begin with a hello')
+            ->assertSee('href="mailto:connect@theananddubey.com"', false)
+            ->assertSeeInOrder(['Connect on LinkedIn', 'Connect on mail'])
             ->assertSee('id="contact-form"', false)
             ->assertSee('Signature keynotes')
             ->assertSee('The Next Big Idea May Be Hiding in Plain Sight')

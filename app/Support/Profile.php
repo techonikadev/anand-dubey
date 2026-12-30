@@ -14,6 +14,8 @@ class Profile
 
     public const LINKEDIN = 'https://www.linkedin.com/in/anand-dubey-829aa7148/';
 
+    public const EMAIL = 'connect@theananddubey.com';
+
     public const NAVUDYAM = 'https://navudyam.com/';
 
     public const PORTRAIT = 'images/gallery/portrait-studio.webp';

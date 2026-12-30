@@ -26,6 +26,7 @@ new class extends Component
             'footerLinks' => Profile::footerLinks(),
 
             'quote' => Profile::story()['quotes'][0],
+            'bigIdeaQuote' => 'The next big business idea may already exist around us. We just need to look at it differently.',
             'gallery' => Profile::gallery(),
             'albums' => Profile::galleryAlbums(),
             'press' => collect(Profile::media())->unique('outlet')->take(4)->values()->all(),
