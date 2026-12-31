@@ -5,6 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="theme-color" content="#111111">
 
+        @production
+            <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56HPLZ6K"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+            </script>
+        @endproduction
+
         @php
             $seo ??= new \App\Support\Seo(
                 title: $title ?? config('seo.site_name'),
