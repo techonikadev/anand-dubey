@@ -5,6 +5,11 @@
 
     RewriteEngine On
 
+    # Permanently redirect the bare domain to www (skips localhost and IPs)
+    RewriteCond %{HTTP_HOST} !^www\. [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|\d+\.\d+\.\d+\.\d+)(:\d+)?$ [NC]
+    RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
