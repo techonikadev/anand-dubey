@@ -45,7 +45,7 @@ new class extends Component
             'navigation' => Profile::navigation(),
             'footerLinks' => Profile::footerLinks(),
             'outlets' => collect($media)->pluck('outlet')->unique()->values()->all(),
-            'coverStory' => $media[0],
+            'coverStory' => $media[0] ?? null,
             'coverage' => array_slice($media, 1),
         ];
     }

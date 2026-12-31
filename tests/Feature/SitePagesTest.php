@@ -3,11 +3,21 @@
 namespace Tests\Feature;
 
 use App\Support\Profile;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class SitePagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+    }
+
     public function test_certificates_page_lists_every_certificate_with_its_image(): void
     {
         $response = $this->get('/certificates')

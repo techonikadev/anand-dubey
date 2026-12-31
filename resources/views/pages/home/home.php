@@ -30,7 +30,7 @@ new class extends Component
             'gallery' => Profile::gallery(),
             'albums' => Profile::galleryAlbums(),
             'press' => collect(Profile::media())->unique('outlet')->take(4)->values()->all(),
-            'coverStory' => Profile::media()[0],
+            'coverStory' => Profile::media()[0] ?? null,
             'articles' => array_slice(Profile::media(), 1),
 
             'expertise' => [

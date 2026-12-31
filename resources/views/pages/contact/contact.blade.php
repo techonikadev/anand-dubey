@@ -30,13 +30,13 @@
 
                     <ul class="mt-10 divide-y divide-[#e2e2e2] border-y border-[#e2e2e2]">
                         <li>
-                            <a href="{{ \App\Support\Profile::LINKEDIN }}" target="_blank" rel="noopener noreferrer me" class="flex items-center justify-between py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
+                            <a href="{{ \App\Support\Profile::linkedin() }}" target="_blank" rel="noopener noreferrer me" class="flex items-center justify-between py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
                                 Connect on LinkedIn <span aria-hidden="true">↗</span>
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:{{ \App\Support\Profile::EMAIL }}" class="flex items-center justify-between gap-4 py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
-                                <span>Connect on mail <span class="mt-1 block text-sm normal-case text-black/60">{{ \App\Support\Profile::EMAIL }}</span></span> <span aria-hidden="true">↗</span>
+                            <a href="mailto:{{ \App\Support\Profile::email() }}" class="flex items-center justify-between gap-4 py-4 text-[15px] uppercase text-black transition-colors hover:text-primary">
+                                <span>Connect on mail <span class="mt-1 block text-sm normal-case text-black/60">{{ \App\Support\Profile::email() }}</span></span> <span aria-hidden="true">↗</span>
                             </a>
                         </li>
                         <li>

@@ -2,6 +2,10 @@
 
 namespace App\Support;
 
+use App\Models\GalleryPhoto;
+use App\Models\Media;
+use App\Models\Setting;
+
 /**
  * Shared profile content used by both home page variants.
  *
@@ -31,6 +35,38 @@ class Profile
     }
 
     /**
+     * Contact email, editable in Admin > Settings.
+     */
+    public static function email(): string
+    {
+        return Setting::get('contact_email', self::EMAIL);
+    }
+
+    /**
+     * LinkedIn profile URL, editable in Admin > Settings.
+     */
+    public static function linkedin(): string
+    {
+        return Setting::get('linkedin_url', self::LINKEDIN);
+    }
+
+    /**
+     * NAVUDYAM website URL, editable in Admin > Settings.
+     */
+    public static function navudyam(): string
+    {
+        return Setting::get('navudyam_url', self::NAVUDYAM);
+    }
+
+    /**
+     * Site tagline, editable in Admin > Settings.
+     */
+    public static function tagline(): string
+    {
+        return Setting::get('tagline', self::TAGLINE);
+    }
+
+    /**
      * Social profiles shown as icons in the footer. Platforms without a URL yet are hidden.
      *
      * @return list<array{platform: string, label: string, url: string}>
@@ -38,11 +74,11 @@ class Profile
     public static function socialLinks(): array
     {
         $profiles = [
-            ['platform' => 'facebook', 'label' => 'Facebook', 'url' => null],
-            ['platform' => 'instagram', 'label' => 'Instagram', 'url' => null],
-            ['platform' => 'x', 'label' => 'X', 'url' => null],
-            ['platform' => 'youtube', 'label' => 'YouTube', 'url' => null],
-            ['platform' => 'linkedin', 'label' => 'LinkedIn', 'url' => self::LINKEDIN],
+            ['platform' => 'facebook', 'label' => 'Facebook', 'url' => Setting::get('facebook_url')],
+            ['platform' => 'instagram', 'label' => 'Instagram', 'url' => Setting::get('instagram_url')],
+            ['platform' => 'x', 'label' => 'X', 'url' => Setting::get('x_url')],
+            ['platform' => 'youtube', 'label' => 'YouTube', 'url' => Setting::get('youtube_url')],
+            ['platform' => 'linkedin', 'label' => 'LinkedIn', 'url' => self::linkedin()],
         ];
 
         return array_values(array_filter($profiles, fn (array $profile): bool => filled($profile['url'])));
@@ -63,7 +99,7 @@ class Profile
             'Press' => route('press'),
             'Gallery' => route('gallery'),
             'Certificates' => route('certificates'),
-            'NAVUDYAM' => self::NAVUDYAM,
+            'NAVUDYAM' => self::navudyam(),
         ];
     }
 
@@ -81,7 +117,7 @@ class Profile
             'Press' => route('press'),
             'Gallery' => route('gallery'),
             'Certificates' => route('certificates'),
-            'NAVUDYAM' => self::NAVUDYAM,
+            'NAVUDYAM' => self::navudyam(),
             'Contact' => route('contact'),
         ];
     }
@@ -140,97 +176,61 @@ class Profile
     }
 
     /**
-     * @return list<array{src: string, alt: string, caption: string, album: string}>
+     * Active photos for the home page carousel.
+     *
+     * @return list<array{id: int, src: string, alt: string, caption: string, album: string}>
      */
     public static function gallery(): array
     {
-        return [
-            ['src' => 'images/gallery/speaking-laundry-automation.webp', 'alt' => 'Anand Dubey speaking on stage in front of a “Creating the future in laundry automation” slide', 'caption' => 'Creating the future in laundry automation', 'album' => 'events'],
-            ['src' => 'images/gallery/iim-udaipur-01.webp', 'alt' => 'Anand Dubey speaking on a panel at IIM Udaipur', 'caption' => 'Panel discussion at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/india-laundry-franchise-summit.webp', 'alt' => 'Anand Dubey on the red carpet at the India Laundry Franchise Summit', 'caption' => 'India Laundry Franchise Summit', 'album' => 'events'],
-            ['src' => 'images/gallery/iim-udaipur-03.webp', 'alt' => 'Group photo of participants at IIM Udaipur', 'caption' => 'With participants at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/iim-udaipur-06.webp', 'alt' => 'Anand Dubey receiving a memento at IIM Udaipur', 'caption' => 'Memento at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-02.webp', 'alt' => 'Discussing a washer-extractor drum on a factory floor', 'caption' => 'On the factory floor', 'album' => 'factory'],
-            ['src' => 'images/gallery/iim-udaipur-08.webp', 'alt' => 'Panel of speakers seated at IIM Udaipur', 'caption' => 'Industry panel, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-07.webp', 'alt' => 'Group walking through a laundry equipment factory', 'caption' => 'Factory walkthrough', 'album' => 'factory'],
-            ['src' => 'images/gallery/iim-udaipur-04.webp', 'alt' => 'Anand Dubey answering a question in a classroom at IIM Udaipur', 'caption' => 'Answering questions at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/iim-udaipur-02.webp', 'alt' => 'Anand Dubey at the Indian Institute of Management Udaipur entrance', 'caption' => 'Indian Institute of Management Udaipur', 'album' => 'iim'],
-        ];
+        return GalleryPhoto::active()->where('show_on_home', true)->ordered()->get()
+            ->map(fn (GalleryPhoto $photo): array => $photo->toCard())
+            ->all();
     }
 
     /**
-     * Every photo for the gallery page: the home page selection plus further event and factory photos.
+     * Every active photo for the gallery page.
      *
-     * @return list<array{src: string, alt: string, caption: string, album: string}>
+     * @return list<array{id: int, src: string, alt: string, caption: string, album: string}>
      */
     public static function fullGallery(): array
     {
-        return [
-            ...self::gallery(),
-            ['src' => 'images/gallery/iim-sambalpur-talk.webp', 'alt' => 'Anand Dubey speaking at the Ideas Matter Most talk show, IIM Sambalpur', 'caption' => 'Ideas Matter Most talk show, IIM Sambalpur', 'album' => 'events'],
-            ['src' => 'images/gallery/iim-sambalpur-recognition.webp', 'alt' => 'Anand Dubey receiving a Distinguished Speaker recognition at IIM Sambalpur', 'caption' => 'Distinguished Speaker, IIM Sambalpur', 'album' => 'events'],
-            ['src' => 'images/gallery/als-uclean-seminar-dubai-2025.webp', 'alt' => 'Anand Dubey presenting at the ALS × UClean Seminar 2025 in Dubai', 'caption' => 'ALS × UClean Seminar 2025, Dubai', 'album' => 'events'],
-            ['src' => 'images/gallery/texcare-laundrexnet-panel.webp', 'alt' => 'Anand Dubey with fellow speakers at Texcare Forum India and LaundrexNet', 'caption' => 'Texcare Forum India · LaundrexNet', 'album' => 'events'],
-            ['src' => 'images/gallery/panel-speaker.webp', 'alt' => 'Anand Dubey speaking into a microphone on a panel', 'caption' => 'On the panel', 'album' => 'events'],
-            ['src' => 'images/gallery/alliance-presentation.webp', 'alt' => 'Anand Dubey presenting to laundry entrepreneurs', 'caption' => 'Presenting to laundry entrepreneurs', 'album' => 'events'],
-            ['src' => 'images/gallery/wealth-investors-2024.webp', 'alt' => 'Anand Dubey holding a recognition at Wealth Investors 2024', 'caption' => 'Wealth Investors 2024', 'album' => 'events'],
-            ['src' => 'images/gallery/softwash-launch.webp', 'alt' => 'Anand Dubey with the team at the SoftWash laundromat launch', 'caption' => 'SoftWash laundromat launch', 'album' => 'industry'],
-            ['src' => 'images/gallery/laundromat-machines.webp', 'alt' => 'Anand Dubey with partners beside stacked washers in a new laundromat', 'caption' => 'Inside a new laundromat', 'album' => 'industry'],
-            ['src' => 'images/gallery/laundromat-launch.webp', 'alt' => 'Opening ceremony of a laundromat store with garlands and balloons', 'caption' => 'Laundromat store opening', 'album' => 'industry'],
-            ['src' => 'images/gallery/mr-blue-launch.webp', 'alt' => 'Anand Dubey at the launch of a Mr. Blue laundry and dry cleaning store', 'caption' => 'Mr. Blue store launch', 'album' => 'industry'],
-            ['src' => 'images/gallery/primus-laundromat.webp', 'alt' => 'Anand Dubey at a Primus Laundromat stand', 'caption' => 'Primus Laundromat', 'album' => 'industry'],
-            ['src' => 'images/gallery/expo-team.webp', 'alt' => 'Anand Dubey with the team at a Speed Queen and Alliance Laundry Systems expo stand', 'caption' => 'Expo stand with the team', 'album' => 'industry'],
-            ['src' => 'images/gallery/speed-queen-stand.webp', 'alt' => 'Anand Dubey at a Speed Queen laundry equipment stand', 'caption' => 'Speed Queen stand', 'album' => 'industry'],
-            ['src' => 'images/gallery/industrial-laundry-stand.webp', 'alt' => 'Anand Dubey at an industrial laundry exhibition stand', 'caption' => 'Industrial laundry exhibition', 'album' => 'industry'],
-            ['src' => 'images/gallery/operator-training.webp', 'alt' => 'Anand Dubey with laundry operators after a training session', 'caption' => 'Operator training', 'album' => 'industry'],
-            ['src' => 'images/gallery/iim-udaipur-09.webp', 'alt' => 'Participant asking a question during a session at IIM Udaipur', 'caption' => 'Q&A session, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/iim-udaipur-05.webp', 'alt' => 'Classroom session in progress at IIM Udaipur', 'caption' => 'In the classroom, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/iim-udaipur-07.webp', 'alt' => 'Lecture hall at IIM Udaipur during a leadership programme session', 'caption' => 'Leadership programme, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/iim-udaipur-10.webp', 'alt' => 'Audience seated in the lecture hall at IIM Udaipur', 'caption' => 'Lecture hall, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-factory-visit.webp', 'alt' => 'Anand Dubey outside a laundry equipment factory', 'caption' => 'Factory visit', 'album' => 'factory'],
-            ['src' => 'images/gallery/jensen-china-09.webp', 'alt' => 'Anand Dubey with a colleague at a factory reception in China', 'caption' => 'Factory welcome, China', 'album' => 'factory'],
-            ['src' => 'images/gallery/jensen-china-10.webp', 'alt' => 'Anand Dubey with the factory team at reception', 'caption' => 'With the factory team', 'album' => 'factory'],
-            ['src' => 'images/gallery/jensen-china-04.webp', 'alt' => 'Anand Dubey in discussion with engineers on the factory floor', 'caption' => 'Discussion on the factory floor', 'album' => 'factory'],
-            ['src' => 'images/gallery/jensen-china-05.webp', 'alt' => 'Production hall of a laundry equipment factory', 'caption' => 'Production hall tour', 'album' => 'factory'],
-            ['src' => 'images/gallery/jensen-china-06.webp', 'alt' => 'Walking through the machining area of a laundry equipment factory', 'caption' => 'Machining area', 'album' => 'factory'],
-        ];
+        return GalleryPhoto::active()->ordered()->get()
+            ->map(fn (GalleryPhoto $photo): array => $photo->toCard())
+            ->all();
     }
 
     /**
-     * Album filters for the gallery page, which also has laundry industry photos.
+     * Album filters for the gallery page.
      *
      * @return array<string, string>
      */
     public static function fullGalleryAlbums(): array
     {
-        return ['all' => 'All', 'events' => 'Speaking & events', 'industry' => 'Laundry industry', 'iim' => 'IIM Udaipur', 'factory' => 'Factory visits'];
+        return ['all' => 'All', ...GalleryPhoto::ALBUMS];
     }
 
     /**
+     * Album filters for the home carousel: only albums that have a home photo.
+     *
      * @return array<string, string>
      */
     public static function galleryAlbums(): array
     {
-        return ['all' => 'All', 'events' => 'Events', 'iim' => 'IIM Udaipur', 'factory' => 'Factory visits'];
+        $albums = collect(self::gallery())->pluck('album')->unique()->all();
+
+        return ['all' => 'All', ...collect(GalleryPhoto::ALBUMS)->only($albums)->all()];
     }
 
     /**
-     * Press coverage, newest cover story first. Images are each article's own featured image,
-     * stored locally in public/images/press (the CEO India cover lives in the gallery folder).
+     * Active press coverage in display order; the first entry is the lead cover story.
      *
-     * @return list<array{type: string, outlet: string, date: string, title: string, url: string, image: string, imageWidth: int, imageHeight: int, imageAlt: string}>
+     * @return list<array{id: int, type: string, outlet: string, date: string, title: string, url: string, image: string, imageWidth: int, imageHeight: int, imageAlt: string}>
      */
     public static function media(): array
     {
-        return [
-            ['type' => 'Cover story', 'outlet' => 'CEO India Magazine', 'date' => 'Vol 8 · Issue 25', 'title' => 'The visionary behind India’s laundry revolution', 'url' => asset(self::MAGAZINE_PDF), 'image' => 'images/gallery/ceo-india-magazine-cover.webp', 'imageWidth' => 1200, 'imageHeight' => 1697, 'imageAlt' => 'CEO India Magazine cover featuring Anand Dubey'],
-            ['type' => 'Interview', 'outlet' => 'Clean India Journal', 'date' => 'Nov 2025', 'title' => 'Taking charge of sustainable commercial laundry growth in India', 'url' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/', 'image' => 'images/press/clean-india-journal.webp', 'imageWidth' => 640, 'imageHeight' => 800, 'imageAlt' => 'Anand Dubey at an industrial laundry exhibition stand, from the Clean India Journal interview'],
-            ['type' => 'Profile', 'outlet' => 'The Eastern Herald', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://easternherald.com/2026/07/23/anand-dubey-global-icon-of-the-indian-laundry/', 'image' => 'images/press/eastern-herald.webp', 'imageWidth' => 450, 'imageHeight' => 600, 'imageAlt' => 'Anand Dubey at a laundry equipment factory, featured image from The Eastern Herald profile'],
-            ['type' => 'Profile', 'outlet' => 'Karostartup', 'date' => '2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry', 'image' => 'images/press/karostartup.webp', 'imageWidth' => 600, 'imageHeight' => 800, 'imageAlt' => 'Anand Dubey, featured image from the Karostartup profile'],
-            ['type' => 'Cover story', 'outlet' => 'Entrepreneur Street', 'date' => 'Aug 2026', 'title' => 'The fabric of resilience: from a village dreamer to a global pioneer of India’s laundry revolution', 'url' => 'https://pubhtml5.com/lkbsj/goyc/', 'image' => 'images/press/entrepreneur-street.webp', 'imageWidth' => 566, 'imageHeight' => 800, 'imageAlt' => 'Entrepreneur Street magazine cover featuring Anand Dubey: The Fabric of Resilience'],
-            ['type' => 'Cover story', 'outlet' => 'Hindustan Insider', 'date' => 'Issue 18', 'title' => 'Meet the top 12 influential personalities: Anand Kumar Dubey', 'url' => 'https://online.pubhtml5.com/lkbsj/hwox/', 'image' => 'images/press/hindustan-insider.webp', 'imageWidth' => 339, 'imageHeight' => 480, 'imageAlt' => 'Hindustan Insider magazine cover featuring Anand Kumar Dubey'],
-            ['type' => 'Profile', 'outlet' => 'Today News Standard', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.todaynewsstandard.co.in/2026/07/anand-dubey-global-icon-of-indian_084139137.html', 'image' => 'images/press/today-news-standard.webp', 'imageWidth' => 522, 'imageHeight' => 392, 'imageAlt' => 'Welcome slide for Anand Dubey, featured image from the Today News Standard profile'],
-        ];
+        return Media::active()->ordered()->get()
+            ->map(fn (Media $item): array => $item->toCard())
+            ->all();
     }
 
     /**

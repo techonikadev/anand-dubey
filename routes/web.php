@@ -23,6 +23,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::livewire('/', 'pages::admin.dashboard')->name('dashboard');
         Route::livewire('/enquiries', 'pages::admin.enquiries')->name('enquiries');
+        Route::livewire('/media', 'pages::admin.media')->name('media');
+        Route::livewire('/gallery', 'pages::admin.gallery')->name('gallery');
+        Route::livewire('/settings', 'pages::admin.settings')->name('settings');
         Route::post('/logout', LogoutController::class)->name('logout');
     });
 });

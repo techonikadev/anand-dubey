@@ -33,18 +33,20 @@
         </section>
 
         {{-- ───────────── As featured on ───────────── --}}
-        <section aria-label="As featured on" class="bg-[#efefef]">
-            <div class="mx-auto max-w-[1200px] px-5 py-14 text-center md:px-10 md:py-16">
-                <p class="text-sm font-normal uppercase tracking-[0.14em] text-[#666]">As featured on</p>
-                <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-                    @foreach ($press as $item)
-                        <li wire:key="press-{{ $loop->index }}">
-                            <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="font-serif-press text-xl text-[#8a8a8a] transition-colors hover:text-black md:text-[22px]">{{ $item['outlet'] }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
+        @if (count($press) > 0)
+            <section aria-label="As featured on" class="bg-[#efefef]">
+                <div class="mx-auto max-w-[1200px] px-5 py-14 text-center md:px-10 md:py-16">
+                    <p class="text-sm font-normal uppercase tracking-[0.14em] text-[#666]">As featured on</p>
+                    <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+                        @foreach ($press as $item)
+                            <li wire:key="press-{{ $loop->index }}">
+                                <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="font-serif-press text-xl text-[#8a8a8a] transition-colors hover:text-black md:text-[22px]">{{ $item['outlet'] }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </section>
+        @endif
 
         {{-- ───────────── About: photo left, text right ───────────── --}}
         <section id="about" class="grid bg-surface lg:grid-cols-2">
@@ -109,107 +111,111 @@
         </section>
 
         {{-- ───────────── Press: robinsharma.com "podcast" pattern  beige band, text + square button left, cover right ───────────── --}}
-        <section id="press" class="bg-sand">
-            <div class="mx-auto grid max-w-[1200px] items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-2 lg:gap-20">
-                <div>
-                    <h2 class="rs-title">In The Press</h2>
-                    <p class="rs-sub mt-4">{{ $coverStory['outlet'] }} · Cover Story</p>
-                    <p class="mt-8 max-w-md text-lg leading-relaxed text-black">“{{ $coverStory['title'] }}”  the story of how Anand helped build India’s organised laundry industry.</p>
-                    <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="rs-btn mt-10">Read the cover story <span aria-hidden="true">➜</span></a>
-                </div>
+        @if ($coverStory)
+            <section id="press" class="bg-sand">
+                <div class="mx-auto grid max-w-[1200px] items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-2 lg:gap-20">
+                    <div>
+                        <h2 class="rs-title">In The Press</h2>
+                        <p class="rs-sub mt-4">{{ $coverStory['outlet'] }} · Cover Story</p>
+                        <p class="mt-8 max-w-md text-lg leading-relaxed text-black">“{{ $coverStory['title'] }}”  the story of how Anand helped build India’s organised laundry industry.</p>
+                        <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="rs-btn mt-10">Read the cover story <span aria-hidden="true">➜</span></a>
+                    </div>
 
-                <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="group mx-auto block w-full max-w-[360px] lg:mr-0">
-                    <img
-                        src="{{ asset($coverStory['image']) }}"
-                        alt="{{ $coverStory['imageAlt'] }}"
-                        width="{{ $coverStory['imageWidth'] }}"
-                        height="{{ $coverStory['imageHeight'] }}"
-                        loading="lazy"
-                        class="w-full rounded-lg transition-transform duration-500 group-hover:-translate-y-1"
-                    >
-                </a>
-            </div>
-        </section>
+                    <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="group mx-auto block w-full max-w-[360px] lg:mr-0">
+                        <img
+                            src="{{ asset($coverStory['image']) }}"
+                            alt="{{ $coverStory['imageAlt'] }}"
+                            width="{{ $coverStory['imageWidth'] }}"
+                            height="{{ $coverStory['imageHeight'] }}"
+                            loading="lazy"
+                            class="w-full rounded-lg transition-transform duration-500 group-hover:-translate-y-1"
+                        >
+                    </a>
+                </div>
+            </section>
+        @endif
 
         {{-- ───────────── More press: centred title + simple cards ───────────── --}}
-        <section aria-labelledby="more-press-title" class="bg-surface">
-            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
-                <h2 id="more-press-title" class="rs-title">Featured Stories</h2>
-                <p class="rs-sub mt-4">Interviews and profiles</p>
+        @if (count($articles) > 0)
+            <section aria-labelledby="more-press-title" class="bg-surface">
+                <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                    <h2 id="more-press-title" class="rs-title">Featured Stories</h2>
+                    <p class="rs-sub mt-4">Interviews and profiles</p>
 
-                {{-- Auto-sliding carousel: advances every 4s, pauses on hover/focus/touch, respects reduced motion. --}}
-                <div
-                    x-data="{
-                        index: 0,
-                        count: {{ count($articles) }},
-                        paused: false,
-                        perView() { return Math.max(1, Math.round(this.$refs.track.clientWidth / this.step())) },
-                        step() {
-                            const first = this.$refs.track.querySelector('[data-slide]');
-                            return first ? first.offsetWidth + 24 : 1;
-                        },
-                        maxIndex() { return Math.max(0, this.count - this.perView()) },
-                        go(i) {
-                            const max = this.maxIndex();
-                            this.index = i > max ? 0 : (i < 0 ? max : i);
-                            this.$refs.track.scrollTo({ left: this.index * this.step(), behavior: 'smooth' });
-                        },
-                        sync() { this.index = Math.min(Math.round(this.$refs.track.scrollLeft / this.step()), this.maxIndex()) },
-                        start() {
-                            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                            setInterval(() => { if (! this.paused) this.go(this.index + 1) }, 4000);
-                        },
-                    }"
-                    x-init="start()"
-                    @mouseenter="paused = true"
-                    @mouseleave="paused = false"
-                    @focusin="paused = true"
-                    @focusout="paused = false"
-                    @touchstart.passive="paused = true"
-                    class="mt-16"
-                    aria-roledescription="carousel"
-                    aria-label="Featured stories"
-                >
-                    <ul
-                        x-ref="track"
-                        @scroll.debounce.100ms="sync()"
-                        class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 text-left [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    {{-- Auto-sliding carousel: advances every 4s, pauses on hover/focus/touch, respects reduced motion. --}}
+                    <div
+                        x-data="{
+                            index: 0,
+                            count: {{ count($articles) }},
+                            paused: false,
+                            perView() { return Math.max(1, Math.round(this.$refs.track.clientWidth / this.step())) },
+                            step() {
+                                const first = this.$refs.track.querySelector('[data-slide]');
+                                return first ? first.offsetWidth + 24 : 1;
+                            },
+                            maxIndex() { return Math.max(0, this.count - this.perView()) },
+                            go(i) {
+                                const max = this.maxIndex();
+                                this.index = i > max ? 0 : (i < 0 ? max : i);
+                                this.$refs.track.scrollTo({ left: this.index * this.step(), behavior: 'smooth' });
+                            },
+                            sync() { this.index = Math.min(Math.round(this.$refs.track.scrollLeft / this.step()), this.maxIndex()) },
+                            start() {
+                                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                                setInterval(() => { if (! this.paused) this.go(this.index + 1) }, 4000);
+                            },
+                        }"
+                        x-init="start()"
+                        @mouseenter="paused = true"
+                        @mouseleave="paused = false"
+                        @focusin="paused = true"
+                        @focusout="paused = false"
+                        @touchstart.passive="paused = true"
+                        class="mt-16"
+                        aria-roledescription="carousel"
+                        aria-label="Featured stories"
                     >
-                        @foreach ($articles as $article)
-                            <li wire:key="article-{{ $loop->index }}" data-slide aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}" class="shrink-0 basis-[85%] snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
-                                @include('partials.press-card', ['item' => $article])
-                            </li>
-                        @endforeach
-                    </ul>
+                        <ul
+                            x-ref="track"
+                            @scroll.debounce.100ms="sync()"
+                            class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 text-left [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        >
+                            @foreach ($articles as $article)
+                                <li wire:key="article-{{ $loop->index }}" data-slide aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}" class="shrink-0 basis-[85%] snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
+                                    @include('partials.press-card', ['item' => $article])
+                                </li>
+                            @endforeach
+                        </ul>
 
-                    <div class="mt-8 flex items-center justify-between gap-6">
-                        <div class="flex gap-2" aria-label="Choose a story">
-                            <template x-for="i in maxIndex() + 1" :key="i">
-                                <button
-                                    type="button"
-                                    @click="go(i - 1)"
-                                    :aria-label="'Go to story ' + i"
-                                    :aria-current="index === i - 1"
-                                    :class="index === i - 1 ? 'w-8 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'"
-                                    class="h-[3px] transition-all duration-300"
-                                ></button>
-                            </template>
-                        </div>
+                        <div class="mt-8 flex items-center justify-between gap-6">
+                            <div class="flex gap-2" aria-label="Choose a story">
+                                <template x-for="i in maxIndex() + 1" :key="i">
+                                    <button
+                                        type="button"
+                                        @click="go(i - 1)"
+                                        :aria-label="'Go to story ' + i"
+                                        :aria-current="index === i - 1"
+                                        :class="index === i - 1 ? 'w-8 bg-black' : 'w-3 bg-black/20 hover:bg-black/40'"
+                                        class="h-[3px] transition-all duration-300"
+                                    ></button>
+                                </template>
+                            </div>
 
-                        <div class="flex shrink-0 gap-2">
-                            <button type="button" @click="go(index - 1)" class="flex size-11 items-center justify-center border border-[#e2e2e2] text-black transition-colors hover:border-black hover:bg-black hover:text-tertiary" aria-label="Previous story">
-                                <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
-                            </button>
-                            <button type="button" @click="go(index + 1)" class="flex size-11 items-center justify-center border border-[#e2e2e2] text-black transition-colors hover:border-black hover:bg-black hover:text-tertiary" aria-label="Next story">
-                                <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
-                            </button>
+                            <div class="flex shrink-0 gap-2">
+                                <button type="button" @click="go(index - 1)" class="flex size-11 items-center justify-center border border-[#e2e2e2] text-black transition-colors hover:border-black hover:bg-black hover:text-tertiary" aria-label="Previous story">
+                                    <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+                                </button>
+                                <button type="button" @click="go(index + 1)" class="flex size-11 items-center justify-center border border-[#e2e2e2] text-black transition-colors hover:border-black hover:bg-black hover:text-tertiary" aria-label="Next story">
+                                    <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <a href="{{ route('press') }}" class="rs-btn mt-14">All press coverage <span aria-hidden="true">➜</span></a>
-            </div>
-        </section>
+                    <a href="{{ route('press') }}" class="rs-btn mt-14">All press coverage <span aria-hidden="true">➜</span></a>
+                </div>
+            </section>
+        @endif
 
         {{-- ───────────── Gallery ───────────── --}}
         @include('partials.gallery', ['label' => 'Gallery', 'moreUrl' => route('gallery')])
