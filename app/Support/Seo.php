@@ -27,7 +27,6 @@ class Seo
         public ?string $image = null,
         public ?string $imageAlt = null,
         public string $type = 'website',
-        public bool $indexable = true,
         public bool $withEmployer = true,
         public array $breadcrumbs = [],
         public array $schema = [],
@@ -56,7 +55,6 @@ class Seo
             image: $page['image'] ?? null,
             imageAlt: $page['image_alt'] ?? null,
             type: $page['og_type'] ?? 'website',
-            indexable: $page['indexable'] ?? true,
             withEmployer: $page['with_employer'] ?? true,
             breadcrumbs: $breadcrumbs,
             schema: $schema,
@@ -65,10 +63,6 @@ class Seo
 
     public function robots(): string
     {
-        if (! $this->indexable || ! config('seo.indexing')) {
-            return 'noindex, nofollow';
-        }
-
         return 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     }
 

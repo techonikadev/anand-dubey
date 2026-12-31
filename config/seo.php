@@ -14,13 +14,6 @@
 
 return [
 
-    /*
-    | When false, every page sends "noindex, nofollow" and robots.txt blocks
-    | all crawlers. Off by default while the site runs on a temporary link;
-    | set SEO_INDEXING=true in the live .env at launch.
-    */
-    'indexing' => (bool) env('SEO_INDEXING', false),
-
     'site_name' => 'Anand Dubey',
 
     'site_description' => 'Official website of Anand Dubey: commercial laundry, traditional businesses and mentorship.',
@@ -36,7 +29,7 @@ return [
     /*
     | Per-page meta, keyed by route name.
     | Optional keys: image, image_alt, page_type (schema.org WebPage subtype),
-    | og_type, indexable, with_employer (mention JENSEN in the Person entity).
+    | og_type, with_employer (mention JENSEN in the Person entity).
     */
     'pages' => [
 

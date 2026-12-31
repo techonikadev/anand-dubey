@@ -16,8 +16,7 @@ class AdminAuthenticationTest extends TestCase
         $this->get(route('admin.login'))
             ->assertOk()
             ->assertSeeLivewire('pages::admin.login')
-            ->assertSee('Welcome back')
-            ->assertSee('noindex, nofollow', false);
+            ->assertSee('Welcome back');
     }
 
     public function test_guests_are_redirected_to_login_from_admin_pages(): void

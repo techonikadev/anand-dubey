@@ -23,18 +23,14 @@ class SeoController extends Controller
 
     public function robots(): Response
     {
-        $lines = config('seo.indexing')
-            ? [
-                'User-agent: *',
-                'Allow: /',
-                'Disallow: /livewire',
-                '',
-                'Sitemap: '.route('sitemap'),
-            ]
-            : [
-                'User-agent: *',
-                'Disallow: /',
-            ];
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /admin',
+            'Disallow: /livewire',
+            '',
+            'Sitemap: '.route('sitemap'),
+        ];
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }

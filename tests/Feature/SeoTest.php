@@ -46,8 +46,6 @@ class SeoTest extends TestCase
     #[DataProvider('indexablePages')]
     public function test_pages_render_unique_meta_canonical_and_structured_data(string $path, string $route, string $pageType): void
     {
-        config(['seo.indexing' => true]);
-
         $html = $this->get($path)->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, '<title>'));
@@ -99,32 +97,27 @@ class SeoTest extends TestCase
         $this->assertArrayNotHasKey('worksFor', $person);
     }
 
-    public function test_pages_are_noindex_when_indexing_is_disabled(): void
+    public function test_public_pages_never_tell_search_engines_not_to_index_or_follow(): void
     {
-        config(['seo.indexing' => false]);
-
-        $this->get('/about')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        foreach (array_column(self::indexablePages(), 0) as $path) {
+            $this->get($path)->assertOk()->assertDontSee('noindex', false)->assertDontSee('nofollow', false);
+        }
     }
 
-    public function test_robots_txt_allows_crawling_and_points_to_the_sitemap_when_indexing(): void
+    public function test_admin_login_page_is_noindex(): void
     {
-        config(['seo.indexing' => true]);
+        $this->get(route('admin.login'))->assertOk()->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+    }
 
+    public function test_robots_txt_allows_public_pages_blocks_admin_and_points_to_the_sitemap(): void
+    {
         $this->get('/robots.txt')
             ->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('Allow: /')
+            ->assertSee('Disallow: /admin')
+            ->assertDontSee('Disallow: /'."\n", false)
             ->assertSee('Sitemap: '.route('sitemap'));
-    }
-
-    public function test_robots_txt_blocks_everything_when_indexing_is_disabled(): void
-    {
-        config(['seo.indexing' => false]);
-
-        $this->get('/robots.txt')
-            ->assertOk()
-            ->assertSee('Disallow: /')
-            ->assertDontSee('Sitemap:');
     }
 
     public function test_sitemap_lists_public_pages_only(): void
