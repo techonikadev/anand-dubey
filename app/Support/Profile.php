@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\GalleryPhoto;
 use App\Models\Media;
 use App\Models\Setting;
+use Illuminate\Support\Str;
 
 /**
  * Shared profile content used by both home page variants.
@@ -67,21 +68,34 @@ class Profile
     }
 
     /**
-     * Social profiles shown as icons in the footer. Platforms without a URL yet are hidden.
+     * Social profiles shown as icons in the footer: every filled setting in the "social" group,
+     * in display order. The platform (which icon to draw) is the key without its "_url" suffix.
      *
      * @return list<array{platform: string, label: string, url: string}>
      */
     public static function socialLinks(): array
     {
-        $profiles = [
-            ['platform' => 'facebook', 'label' => 'Facebook', 'url' => Setting::get('facebook_url')],
-            ['platform' => 'instagram', 'label' => 'Instagram', 'url' => Setting::get('instagram_url')],
-            ['platform' => 'x', 'label' => 'X', 'url' => Setting::get('x_url')],
-            ['platform' => 'youtube', 'label' => 'YouTube', 'url' => Setting::get('youtube_url')],
-            ['platform' => 'linkedin', 'label' => 'LinkedIn', 'url' => self::linkedin()],
-        ];
+        $profiles = collect(Setting::filledInGroup('social'))->map(fn (array $setting): array => [
+            'platform' => Str::before($setting['key'], '_url'),
+            'label' => $setting['label'],
+            'url' => $setting['value'],
+        ]);
 
-        return array_values(array_filter($profiles, fn (array $profile): bool => filled($profile['url'])));
+        if (! $profiles->contains('platform', 'linkedin')) {
+            $profiles->push(['platform' => 'linkedin', 'label' => 'LinkedIn', 'url' => self::linkedin()]);
+        }
+
+        return $profiles->values()->all();
+    }
+
+    /**
+     * Profile URLs given only to search engines and AI assistants (the "profiles" settings group).
+     *
+     * @return list<string>
+     */
+    public static function otherProfiles(): array
+    {
+        return array_column(Setting::filledInGroup('profiles'), 'value');
     }
 
     /**

@@ -16,7 +16,15 @@
     <div class="space-y-6" wire:loading.class="opacity-60" wire:target="search">
         @forelse ($this->groupedSettings as $groupKey => $settings)
             <section wire:key="group-{{ $groupKey }}" class="overflow-hidden rounded-lg border border-border bg-white">
-                <h2 class="border-b border-border px-5 py-3 text-xs uppercase tracking-[0.14em] text-stone">{{ \App\Models\Setting::GROUPS[$groupKey] ?? ucfirst($groupKey) }}</h2>
+                <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-3">
+                    <div>
+                        <h2 class="text-xs uppercase tracking-[0.14em] text-stone">{{ \App\Models\Setting::GROUPS[$groupKey] ?? ucfirst($groupKey) }}</h2>
+                        @isset (\App\Models\Setting::GROUP_HINTS[$groupKey])
+                            <p class="mt-1 text-xs text-muted">{{ \App\Models\Setting::GROUP_HINTS[$groupKey] }}</p>
+                        @endisset
+                    </div>
+                    <button type="button" wire:click="create('{{ $groupKey }}')" class="shrink-0 rounded-md px-3 py-1 text-sm text-charcoal transition-colors hover:bg-mist hover:text-secondary">+ Add</button>
+                </div>
 
                 <ul class="divide-y divide-border">
                     @foreach ($settings as $setting)
@@ -46,6 +54,8 @@
         @endforelse
     </div>
 
+    <livewire:admin.change-password />
+
     {{-- Create / edit modal --}}
     <form wire:submit="save">
         <x-admin.modal show="showModal" :title="$editingId ? 'Edit setting' : 'Add setting'">
@@ -58,7 +68,7 @@
 
                 <label class="block">
                     <span class="text-sm text-charcoal">Key</span>
-                    <input type="text" wire:model="key" class="input mt-1.5 py-2.5 font-mono text-sm" placeholder="contact_email">
+                    <input type="text" wire:model="key" class="input mt-1.5 py-2.5 font-mono text-sm" placeholder="{{ $group === 'social' ? 'threads_url' : ($group === 'profiles' ? 'wikidata_url' : 'contact_email') }}">
                     @error('key') <span class="mt-1 block text-xs text-error">{{ $message }}</span> @enderror
                 </label>
 

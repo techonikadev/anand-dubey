@@ -25,6 +25,17 @@ class Setting extends Model
         'general' => 'General',
         'contact' => 'Contact',
         'social' => 'Social media',
+        'profiles' => 'Other profiles',
+    ];
+
+    /**
+     * What each group does on the website, shown under its heading in the admin.
+     *
+     * @var array<string, string>
+     */
+    public const GROUP_HINTS = [
+        'social' => 'Every URL here appears as an icon in the website footer and tells search engines and AI assistants these profiles belong to Anand.',
+        'profiles' => 'Not shown on the website. URLs here (Wikidata, Wikipedia, Crunchbase, speaker pages…) are only given to search engines and AI assistants to confirm his identity.',
     ];
 
     /**
@@ -74,7 +85,36 @@ class Setting extends Model
      */
     public static function values(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, fn (): array => self::query()->pluck('value', 'key')->all());
+        return array_map(fn (array $row): ?string => $row['value'], self::rows());
+    }
+
+    /**
+     * Filled settings in one group, in display order.
+     *
+     * @return list<array{key: string, label: string, value: string}>
+     */
+    public static function filledInGroup(string $group): array
+    {
+        return collect(self::rows())
+            ->filter(fn (array $row): bool => $row['group'] === $group && filled($row['value']))
+            ->map(fn (array $row, string $key): array => ['key' => $key, 'label' => $row['label'], 'value' => $row['value']])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Every setting keyed by key, in display order, cached until a setting changes.
+     *
+     * @return array<string, array{value: string|null, label: string, group: string}>
+     */
+    protected static function rows(): array
+    {
+        return Cache::rememberForever(self::CACHE_KEY, fn (): array => self::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['key', 'value', 'label', 'group'])
+            ->mapWithKeys(fn (Setting $setting): array => [$setting->key => ['value' => $setting->value, 'label' => $setting->label, 'group' => $setting->group]])
+            ->all());
     }
 
     public static function flushCache(): void

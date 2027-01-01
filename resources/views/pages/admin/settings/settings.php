@@ -52,9 +52,14 @@ new #[Layout('layouts::admin')] #[Title('Settings')] class extends Component
             ->sortBy(fn (Collection $settings, string $group): int => $groupOrder[$group] ?? PHP_INT_MAX);
     }
 
-    public function create(): void
+    /**
+     * Open the add form, pre-filled for a group (social and profile links default to the URL type).
+     */
+    public function create(string $group = 'general'): void
     {
         $this->resetForm();
+        $this->group = array_key_exists($group, Setting::GROUPS) ? $group : 'general';
+        $this->type = in_array($this->group, ['social', 'profiles'], true) ? 'url' : 'text';
         $this->sortOrder = (int) Setting::max('sort_order') + 1;
         $this->showModal = true;
     }

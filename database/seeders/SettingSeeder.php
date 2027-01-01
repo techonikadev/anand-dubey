@@ -22,6 +22,11 @@ class SettingSeeder extends Seeder
             ['key' => 'instagram_url', 'label' => 'Instagram', 'group' => 'social', 'type' => 'url', 'value' => null],
             ['key' => 'x_url', 'label' => 'X (Twitter)', 'group' => 'social', 'type' => 'url', 'value' => null],
             ['key' => 'youtube_url', 'label' => 'YouTube', 'group' => 'social', 'type' => 'url', 'value' => null],
+            ['key' => 'threads_url', 'label' => 'Threads', 'group' => 'social', 'type' => 'url', 'value' => null],
+            ['key' => 'medium_url', 'label' => 'Medium', 'group' => 'social', 'type' => 'url', 'value' => null],
+            ['key' => 'wikidata_url', 'label' => 'Wikidata', 'group' => 'profiles', 'type' => 'url', 'value' => null],
+            ['key' => 'wikipedia_url', 'label' => 'Wikipedia', 'group' => 'profiles', 'type' => 'url', 'value' => null],
+            ['key' => 'crunchbase_url', 'label' => 'Crunchbase', 'group' => 'profiles', 'type' => 'url', 'value' => null],
         ];
 
         foreach ($settings as $index => $setting) {

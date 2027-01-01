@@ -133,7 +133,8 @@ class Seo
     }
 
     /**
-     * Every profile that identifies the same person: the configured list plus the social links saved in Admin > Settings.
+     * Every profile that identifies the same person: the configured list plus the social and
+     * other profile links saved in Admin > Settings.
      *
      * @return list<string>
      */
@@ -141,6 +142,7 @@ class Seo
     {
         return collect(config('seo.person.same_as'))
             ->merge(collect(Profile::socialLinks())->pluck('url'))
+            ->merge(Profile::otherProfiles())
             ->unique(fn (string $url): string => rtrim(strtolower($url), '/'))
             ->values()
             ->all();

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Profile;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -104,6 +105,94 @@ class AdminSettingsTest extends TestCase
 
         $this->get(route('contact'))->assertSee('mailto:speaking@example.com', false);
         $this->get(route('home'))->assertSee('href="https://facebook.com/ananddubey"', false);
+    }
+
+    public function test_adding_from_a_group_prefills_the_group_and_url_type(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test('pages::admin.settings')
+            ->call('create', 'social')
+            ->assertSet('group', 'social')
+            ->assertSet('type', 'url')
+            ->call('create', 'contact')
+            ->assertSet('group', 'contact')
+            ->assertSet('type', 'text');
+    }
+
+    public function test_any_new_social_setting_appears_in_the_footer_and_structured_data(): void
+    {
+        $this->seed(SettingSeeder::class);
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test('pages::admin.settings')
+            ->call('create', 'social')
+            ->set('label', 'Spotify podcast')
+            ->set('key', 'spotify_url')
+            ->set('value', 'https://open.spotify.com/show/anand')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('href="https://open.spotify.com/show/anand"', $html);
+        $this->assertStringContainsString('aria-label="Spotify podcast"', $html);
+        $this->assertStringContainsString('"https://open.spotify.com/show/anand"', $html);
+    }
+
+    public function test_other_profiles_go_to_structured_data_but_not_the_footer(): void
+    {
+        $this->seed(SettingSeeder::class);
+        Setting::where('key', 'wikidata_url')->sole()->update(['value' => 'https://www.wikidata.org/wiki/Q123']);
+
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('href="https://www.wikidata.org/wiki/Q123"', $html);
+        $this->assertStringContainsString('"https://www.wikidata.org/wiki/Q123"', $html);
+    }
+
+    public function test_admin_can_change_their_password(): void
+    {
+        $user = User::factory()->create(['password' => 'old-password']);
+        $this->actingAs($user);
+
+        Livewire::test('admin.change-password')
+            ->set('currentPassword', 'old-password')
+            ->set('password', 'new-secure-password')
+            ->set('password_confirmation', 'new-secure-password')
+            ->call('updatePassword')
+            ->assertHasNoErrors()
+            ->assertSet('saved', true)
+            ->assertSet('currentPassword', '');
+
+        $this->assertTrue(Hash::check('new-secure-password', $user->fresh()->password));
+    }
+
+    public function test_password_change_requires_the_current_password_and_a_confirmed_new_one(): void
+    {
+        $user = User::factory()->create(['password' => 'old-password']);
+        $this->actingAs($user);
+
+        Livewire::test('admin.change-password')
+            ->set('currentPassword', 'wrong-password')
+            ->set('password', 'new-secure-password')
+            ->set('password_confirmation', 'something-else')
+            ->call('updatePassword')
+            ->assertHasErrors(['currentPassword' => 'current_password', 'password' => 'confirmed'])
+            ->set('currentPassword', 'old-password')
+            ->set('password', 'short')
+            ->set('password_confirmation', 'short')
+            ->call('updatePassword')
+            ->assertHasErrors(['password']);
+
+        $this->assertTrue(Hash::check('old-password', $user->fresh()->password));
+    }
+
+    public function test_settings_page_shows_the_password_form(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('admin.settings'))->assertOk()->assertSeeLivewire('admin.change-password')->assertSee('Change password');
     }
 
     public function test_deleted_settings_fall_back_to_the_built_in_value(): void
