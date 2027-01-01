@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
+use App\Support\Profile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -145,6 +147,50 @@ class SeoTest extends TestCase
             ->assertSee('Country Head – India & South Asia', false)
             ->assertSee(route('certificates'))
             ->assertSee('Global Excellence Award for Visionary Business Leadership');
+    }
+
+    public function test_about_page_marks_up_its_questions_as_faq_page(): void
+    {
+        $html = $this->get('/about')->assertOk()->getContent();
+        $faq = collect($this->jsonLdGraph($html))->firstWhere('@type', 'FAQPage');
+
+        $this->assertCount(count(Profile::questions()), $faq['mainEntity']);
+        $this->assertSame('Which Anand Dubey is this website about?', $faq['mainEntity'][1]['name']);
+
+        foreach (Profile::questions() as $item) {
+            $this->assertStringContainsString(e($item['question']), $html);
+        }
+    }
+
+    public function test_person_entity_disambiguates_and_leads_with_the_three_areas_of_expertise(): void
+    {
+        $person = collect($this->jsonLdGraph($this->get('/about')->getContent()))->firstWhere('@type', 'Person');
+
+        $this->assertSame(['Anand Kumar Dubey'], $person['alternateName']);
+        $this->assertSame(['Commercial laundry', 'Traditional industries', 'Leadership and mentoring'], array_slice($person['knowsAbout'], 0, 3));
+    }
+
+    public function test_person_same_as_includes_social_links_saved_in_settings_without_duplicates(): void
+    {
+        Setting::where('key', 'youtube_url')->firstOrFail()->update(['value' => 'https://www.youtube.com/@ananddubey']);
+        Setting::where('key', 'linkedin_url')->firstOrFail()->update(['value' => 'https://www.linkedin.com/in/anand-dubey-829aa7148']);
+
+        $person = collect($this->jsonLdGraph($this->get('/')->getContent()))->firstWhere('@type', 'Person');
+
+        $this->assertSame([
+            'https://www.linkedin.com/in/anand-dubey-829aa7148/',
+            'https://www.youtube.com/@ananddubey',
+        ], $person['sameAs']);
+    }
+
+    public function test_llms_txt_lists_expertise_questions_and_alternate_name(): void
+    {
+        $this->get('/llms.txt')
+            ->assertOk()
+            ->assertSee('Also published as: Anand Kumar Dubey')
+            ->assertSee('## Areas of expertise')
+            ->assertSee('- Traditional industries: Fresh thinking', false)
+            ->assertSee('### Which Anand Dubey is this website about?');
     }
 
     /**

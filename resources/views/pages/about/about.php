@@ -9,7 +9,7 @@ new class extends Component
 {
     public function render(): View
     {
-        return $this->view()->layoutData(['seo' => Seo::page('about')]);
+        return $this->view()->layoutData(['seo' => Seo::page('about', [Profile::questionsSchema(route('about'))])]);
     }
 
     /**
@@ -39,18 +39,9 @@ new class extends Component
                 ['id' => 'navudyam', 'title' => 'Giving back through NAVUDYAM', 'body' => 'Through NAVUDYAM — Learn. Connect. Grow. — I aim to connect professionals, educators and entrepreneurs with young people from small towns and rural India.', 'link' => ['url' => Profile::navudyam(), 'label' => 'Visit navudyam.com']],
             ],
 
-            'expertise' => [
-                ['title' => 'Commercial laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem.'],
-                ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them.'],
-                ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers, plus education and mentorship for students from small towns and rural India through NAVUDYAM.'],
-            ],
+            'expertise' => Profile::expertise(),
 
-            'questions' => [
-                ['question' => 'Who is Anand Dubey?', 'answer' => Profile::summary().' He grew up in Purebadal, Bhadohi, and studied at Jawahar Navodaya Vidyalaya, Gyanpur.'],
-                ['question' => 'What does Anand Dubey do at JENSEN Group?', 'answer' => 'Since June 2025 he has been Country Head – India & South Asia at JENSEN Group, leading its industrial laundry business for hospitality, healthcare and institutional customers.'],
-                ['question' => 'What does Anand Dubey speak about?', 'answer' => 'Opportunities in traditional industries, the transformation of India’s laundry sector, careers beyond conventional choices, leadership and lifelong learning. His flagship keynote is “The Next Big Idea May Be Hiding in Plain Sight”.'],
-                ['question' => 'How can I invite Anand Dubey to speak?', 'answer' => 'Send an invitation through the contact page with your event, audience and preferred date.'],
-            ],
+            'questions' => Profile::questions(),
         ];
     }
 };

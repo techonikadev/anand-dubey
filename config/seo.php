@@ -92,6 +92,9 @@ return [
     */
     'person' => [
         'name' => 'Anand Dubey',
+        'alternate_names' => ['Anand Kumar Dubey'],
+        'given_name' => 'Anand',
+        'family_name' => 'Dubey',
         'image' => 'images/gallery/portrait-studio.webp',
         'description' => 'Anand Dubey is an Indian business leader working across commercial laundry, traditional businesses and mentorship. He has worked in India’s laundry industry since 2014 and today serves as Country Head, India and South Asia at JENSEN Group.',
         'description_without_employer' => 'Anand Dubey is an Indian business leader working across commercial laundry, traditional businesses and mentorship who has helped build India’s organised laundry industry since 2014.',
@@ -105,17 +108,24 @@ return [
             ['type' => 'CollegeOrUniversity', 'name' => 'Indian Institute of Management Udaipur', 'url' => 'https://www.iimu.ac.in/'],
         ],
         'knows_about' => [
+            'Commercial laundry',
+            'Traditional industries',
+            'Leadership and mentoring',
             'Laundry industry',
             'Industrial laundry',
-            'Commercial laundry',
             'Retail laundry and laundromats',
             'Laundry franchising',
             'Sustainable laundry',
-            'Traditional industries',
             'Entrepreneurship',
+            'Mentorship',
             'Business leadership',
             'Sales and channel development',
         ],
+        /*
+        | Profiles that are about him. The social URLs saved in Admin > Settings
+        | are added automatically; list any other profile (Wikidata, Crunchbase,
+        | a speaker bureau page…) here.
+        */
         'same_as' => [
             'https://www.linkedin.com/in/anand-dubey-829aa7148/',
         ],

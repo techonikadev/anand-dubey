@@ -25,7 +25,7 @@
                         <span class="block text-[clamp(4rem,8.5vw,6.875rem)] leading-[0.95] tracking-[-0.045em] text-[#eefaff]">extraordinary possibilities</span>
                     </h1>
 
-                    <p class="mt-6 max-w-[26rem] text-lg leading-snug text-tertiary md:text-xl">For 20+ years I’ve helped India turn commerical laundry into an organised, sustainable business.</p>
+                    <p class="mt-6 max-w-[26rem] text-lg leading-snug text-tertiary md:text-xl">Since 2014 I’ve helped India turn commercial laundry into an organised, sustainable business.</p>
 
                     <p class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/70"> Anand Dubey</p>
                 </div>
@@ -67,7 +67,7 @@
                     <p class="rs-sub mt-4">Commercial Laundry · Traditional Businesses · Mentorship</p>
 
                     <div class="mt-8 space-y-5 text-lg leading-relaxed text-black">
-                        <p>For over 20 years, Anand has helped turn laundry in India from roadside ironing into an organised industry  from early self-service laundromats to 5,000+ retail stores.</p>
+                        <p>Since 2014, Anand Dubey has helped turn laundry in India from roadside ironing into an organised industry — from early self-service laundromats to 5,000+ retail stores.</p>
                         <p>Today he helps hotels, hospitals and entrepreneurs build laundry that is efficient and sustainable.</p>
                     </div>
 

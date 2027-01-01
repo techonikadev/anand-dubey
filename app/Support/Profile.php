@@ -360,6 +360,64 @@ class Profile
     }
 
     /**
+     * His three areas of expertise, shown on the home and About pages, in the FAQ and in /llms.txt.
+     *
+     * @return list<array{title: string, body: string}>
+     */
+    public static function expertise(): array
+    {
+        return [
+            ['title' => 'Commercial laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem.'],
+            ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them.'],
+            ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers, plus education and mentorship for students from small towns and rural India through NAVUDYAM.'],
+        ];
+    }
+
+    /**
+     * Self-contained answers to the questions people (and AI assistants) ask about Anand Dubey.
+     *
+     * Shown on the About page, marked up as FAQPage and repeated in /llms.txt, so every
+     * surface gives the same facts. Each answer names him in full so it can be quoted alone.
+     *
+     * @return list<array{question: string, answer: string}>
+     */
+    public static function questions(): array
+    {
+        return [
+            ['question' => 'Who is Anand Dubey?', 'answer' => self::summary().' He grew up in Purebadal, Bhadohi, and studied at Jawahar Navodaya Vidyalaya, Gyanpur.'],
+            ['question' => 'Which Anand Dubey is this website about?', 'answer' => 'This is the official website of Anand Dubey (also published as Anand Kumar Dubey), the Indian laundry industry leader from Bhadohi, Uttar Pradesh, who was Alliance Laundry Systems’ first employee in India and is now Country Head – India & South Asia at JENSEN Group. He is a different person from others who share the name.'],
+            ['question' => 'What are Anand Dubey’s areas of expertise?', 'answer' => 'Anand Dubey works across three areas. Commercial laundry: retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem. Traditional industries: fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them. Leadership and mentoring: entrepreneurship, lifelong learning and mentorship for students from small towns and rural India through NAVUDYAM.'],
+            ['question' => 'What does Anand Dubey do at JENSEN Group?', 'answer' => 'Since June 2025 Anand Dubey has been Country Head – India & South Asia at JENSEN Group, leading its industrial laundry business for hospitality, healthcare and institutional customers.'],
+            ['question' => 'What did Anand Dubey do at Alliance Laundry Systems?', 'answer' => 'Anand Dubey joined Alliance Laundry Systems in 2014 as its first employee in India and worked there until 2025. He helped build India’s organised retail and commercial laundry sector, from early self-service laundromats to franchise brands such as UClean.'],
+            ['question' => 'Where is Anand Dubey from?', 'answer' => 'Anand Dubey is from Purebadal, a farming village in the Bhadohi district of Uttar Pradesh, India. In 1991 he became the first student from his region to qualify for Jawahar Navodaya Vidyalaya.'],
+            ['question' => 'Where did Anand Dubey study?', 'answer' => 'Anand Dubey studied at Jawahar Navodaya Vidyalaya, Gyanpur, Bhadohi, and became the first MBA graduate from his community. In his forties he returned to formal education through the CXO Global Leadership programme at IIM Udaipur.'],
+            ['question' => 'What awards has Anand Dubey received?', 'answer' => 'Anand Dubey received the 2026 Global Excellence Award for Visionary Business Leadership from Brands Accord, and was recognised as a Distinguished Speaker at IIM Sambalpur’s Ideas Matter Most in November 2026. Earlier he spoke at LaundrexNet and Texcare Forum India.'],
+            ['question' => 'What does Anand Dubey speak about?', 'answer' => 'Anand Dubey speaks about opportunities in traditional industries, the transformation of India’s laundry sector, careers beyond conventional choices, leadership and lifelong learning. His flagship keynote is “The Next Big Idea May Be Hiding in Plain Sight”.'],
+            ['question' => 'What is NAVUDYAM?', 'answer' => 'NAVUDYAM (Learn. Connect. Grow.) is Anand Dubey’s initiative to connect professionals, educators and entrepreneurs with young people from small towns and rural India.'],
+            ['question' => 'How can I invite Anand Dubey to speak?', 'answer' => 'Send an invitation through the contact page on theananddubey.com with your event, audience and preferred date.'],
+        ];
+    }
+
+    /**
+     * FAQPage structured data built from the same questions shown on the page.
+     *
+     * @return array<string, mixed>
+     */
+    public static function questionsSchema(string $pageUrl): array
+    {
+        return [
+            '@type' => 'FAQPage',
+            '@id' => $pageUrl.'#faq',
+            'about' => ['@id' => Seo::personId()],
+            'mainEntity' => collect(self::questions())->map(fn (array $item): array => [
+                '@type' => 'Question',
+                'name' => $item['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+            ])->all(),
+        ];
+    }
+
+    /**
      * Signature keynotes event organisers can choose from.
      *
      * @return list<array{title: string, summary: string, audience: string}>

@@ -2,7 +2,15 @@
 
 > {!! \App\Support\Profile::summary() !!} {!! \App\Support\Profile::tagline() !!}
 
+Also published as: Anand Kumar Dubey. This site is about the Indian laundry industry leader from Bhadohi, Uttar Pradesh, not other people who share the name.
+
 Anand Dubey grew up in a farming family in Purebadal, Bhadohi (Uttar Pradesh) and studied at Jawahar Navodaya Vidyalaya, Gyanpur. In 2014 he joined Alliance Laundry Systems as its first employee in India and helped build India's organised retail and commercial laundry sector, from early self-service laundromats to franchise brands such as UClean. In June 2025 he became Country Head – India & South Asia at JENSEN Group, focused on industrial laundry. He has travelled to 33 countries, returned to formal education through the CXO Global Leadership programme at IIM Udaipur, and speaks at business schools and industry conferences. Through NAVUDYAM he aims to mentor young people from small towns and rural India.
+
+## Areas of expertise
+
+@foreach ($expertise as $item)
+- {!! $item['title'] !!}: {!! $item['body'] !!}
+@endforeach
 
 ## Key facts
 
@@ -10,6 +18,14 @@ Anand Dubey grew up in a farming family in Purebadal, Bhadohi (Uttar Pradesh) an
 - {!! $label !!}: {!! $value !!}
 @endforeach
 
+## Frequently asked questions
+
+@foreach ($questions as $item)
+### {!! $item['question'] !!}
+
+{!! $item['answer'] !!}
+
+@endforeach
 ## Pages
 
 - [Home]({{ route('home') }}): Overview of Anand Dubey's work, expertise, press and gallery.
@@ -39,4 +55,7 @@ Anand Dubey grew up in a farming family in Purebadal, Bhadohi (Uttar Pradesh) an
 
 ## Profiles
 
-- [LinkedIn]({{ \App\Support\Profile::linkedin() }})
+@foreach ($profiles as $profile)
+- {{ $profile }}
+@endforeach
+- [NAVUDYAM]({{ \App\Support\Profile::navudyam() }})

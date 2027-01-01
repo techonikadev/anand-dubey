@@ -132,6 +132,20 @@ class Seo
         return [...$graph, ...$this->schema];
     }
 
+    /**
+     * Every profile that identifies the same person: the configured list plus the social links saved in Admin > Settings.
+     *
+     * @return list<string>
+     */
+    public static function sameAs(): array
+    {
+        return collect(config('seo.person.same_as'))
+            ->merge(collect(Profile::socialLinks())->pluck('url'))
+            ->unique(fn (string $url): string => rtrim(strtolower($url), '/'))
+            ->values()
+            ->all();
+    }
+
     public static function personId(): string
     {
         return route('home').'#person';
@@ -171,6 +185,9 @@ class Seo
             '@type' => 'Person',
             '@id' => self::personId(),
             'name' => $config['name'],
+            'alternateName' => $config['alternate_names'],
+            'givenName' => $config['given_name'],
+            'familyName' => $config['family_name'],
             'url' => route('home'),
             'image' => [
                 '@type' => 'ImageObject',
@@ -192,7 +209,7 @@ class Seo
                 ->map(fn (array $certificate): string => $certificate['title'].' — '.$certificate['issuer'].' ('.substr($certificate['date'], 0, 4).')')
                 ->values()
                 ->all(),
-            'sameAs' => $config['same_as'],
+            'sameAs' => self::sameAs(),
             'subjectOf' => collect(Profile::media())->map(fn (array $item): array => [
                 '@type' => 'Article',
                 'headline' => $item['title'],

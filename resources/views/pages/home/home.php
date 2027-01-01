@@ -33,11 +33,7 @@ new class extends Component
             'coverStory' => Profile::media()[0] ?? null,
             'articles' => array_slice(Profile::media(), 1),
 
-            'expertise' => [
-                ['title' => 'Commercial laundry', 'body' => 'Retail, commercial, industrial and sustainable laundry, and the future of the Indian laundry ecosystem.'],
-                ['title' => 'Traditional industries', 'body' => 'Fresh thinking for the everyday businesses that serve millions, and the opportunities hidden inside them.'],
-                ['title' => 'Leadership & mentoring', 'body' => 'Entrepreneurship, lifelong learning and helping young minds look beyond conventional careers, plus education and mentorship for students from small towns and rural India through NAVUDYAM.'],
-            ],
+            'expertise' => Profile::expertise(),
         ];
     }
 };

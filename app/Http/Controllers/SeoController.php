@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Profile;
+use App\Support\Seo;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -62,6 +63,9 @@ class SeoController extends Controller
                 'certificates' => Profile::certificates(),
                 'media' => Profile::media(),
                 'topics' => Profile::speakingTopics(),
+                'expertise' => Profile::expertise(),
+                'questions' => Profile::questions(),
+                'profiles' => Seo::sameAs(),
             ])
             ->header('Content-Type', 'text/plain; charset=UTF-8');
     }
