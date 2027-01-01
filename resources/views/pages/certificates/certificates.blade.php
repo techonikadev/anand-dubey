@@ -74,6 +74,7 @@
                                 <div class="p-6">
                                     <h3 class="text-base font-normal uppercase leading-snug text-black">{{ $certificate['title'] }}</h3>
                                     <p class="mt-2 text-sm text-[#9c9c9c]">{{ $certificate['issuer'] }} · <time datetime="{{ $certificate['date'] }}">{{ $certificate['dateLabel'] }}</time></p>
+                                    <p class="mt-4 text-sm leading-relaxed text-black/70">{{ $certificate['description'] }} <span class="text-[#9c9c9c]">{{ $certificate['location'] }}.</span></p>
                                 </div>
                             </article>
                         </li>

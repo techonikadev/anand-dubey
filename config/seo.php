@@ -34,8 +34,8 @@ return [
     'pages' => [
 
         'home' => [
-            'title' => 'Anand Dubey | Commercial Laundry, Traditional Businesses, Mentorship',
-            'description' => 'Commercial laundry, traditional businesses and mentorship: helping build India’s organised laundry sector since 2014. Explore his journey, expertise and press coverage.',
+            'title' => 'Anand Dubey | Commercial Laundry & Traditional Industries',
+            'description' => 'Anand Dubey has helped build India’s organised laundry sector since 2014, across commercial laundry, traditional industries and mentorship. Read his story.',
             'with_employer' => false,
         ],
 
