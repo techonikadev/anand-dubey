@@ -1,11 +1,30 @@
 {{--
-    Shared error page shell. Deliberately standalone: no database, settings or session lookups,
-    so it still renders when the error itself is a database outage or maintenance mode.
+    Shared error page shell in the site's own design: the black site header, a black photo hero
+    with the oversized lowercase headline, square uppercase buttons and the black site footer.
+    The header and footer need settings from the database; if that lookup fails (e.g. the error
+    is a database outage) a static header is shown instead so the page still renders.
     Sections: code, title, message. Optional: actions (replaces the default buttons).
 --}}
 @php
     $isAdminArea = request()->is('admin', 'admin/*');
     $siteName = config('seo.site_name', config('app.name'));
+    $homeUrl = url('/');
+    $siteChrome = null;
+
+    if (! $isAdminArea) {
+        try {
+            $siteChrome = [
+                'pageUrl' => url()->current(),
+                'homeUrl' => $homeUrl,
+                'navigation' => \App\Support\Profile::navigation(),
+                'footerLinks' => \App\Support\Profile::footerLinks(),
+            ];
+
+            \App\Support\Profile::socialLinks();
+        } catch (\Throwable) {
+            $siteChrome = null;
+        }
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="en-IN">
@@ -19,46 +38,85 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Jost:wght@300;400;500&family=Libre+Baskerville&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css'])
+
+        @if ($siteChrome)
+            @livewireStyles
+        @endif
     </head>
-    <body class="min-h-screen bg-secondary font-light text-white antialiased">
-        <main class="relative isolate flex min-h-screen overflow-hidden">
-            <img src="{{ asset('images/pages/contact-hero.webp') }}" alt="" class="absolute inset-0 -z-20 size-full object-cover object-[70%_center] opacity-30">
-            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-secondary via-secondary/80 to-secondary/40 md:bg-gradient-to-r md:from-secondary md:via-secondary/85 md:to-secondary/30"></div>
-
-            <div class="mx-auto flex w-full max-w-[1200px] flex-col justify-between px-5 py-10 md:px-10 md:py-12">
-                <a href="{{ url($isAdminArea ? '/admin' : '/') }}" class="flex w-fit items-center gap-3">
-                    <span class="grid size-9 place-items-center bg-primary text-sm font-medium">AD</span>
-                    <span class="text-sm font-medium uppercase tracking-[0.16em]">Anand Dubey</span>
-                </a>
-
-                <div class="max-w-2xl py-16">
-                    <span class="eyebrow text-white/60">Error @yield('code')</span>
-
-                    <p aria-hidden="true" class="mt-6 text-[clamp(5.5rem,18vw,11rem)] font-light leading-none tracking-[-0.05em] text-white/90">@yield('code')</p>
-
-                    <h1 class="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] font-normal leading-[1.1] tracking-[-0.02em]">@yield('title')</h1>
-
-                    <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/65">@yield('message')</p>
-
-                    <div class="mt-10 flex flex-wrap items-center gap-3">
-                        @hasSection('actions')
-                            @yield('actions')
-                        @else
-                            @if ($isAdminArea)
-                                <a href="{{ url('/admin') }}" class="inline-flex h-12 items-center rounded-md bg-primary px-6 text-[15px] font-medium text-white transition-colors hover:bg-primary-hover">Go to dashboard</a>
-                            @else
-                                <a href="{{ url('/') }}" class="inline-flex h-12 items-center rounded-md bg-primary px-6 text-[15px] font-medium text-white transition-colors hover:bg-primary-hover">Back to home</a>
-                                <a href="{{ url('/contact') }}" class="inline-flex h-12 items-center rounded-md border border-white/25 px-6 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white/5">Contact</a>
-                            @endif
+    <body class="bg-black">
+        <div class="home-rs flex min-h-screen flex-col overflow-x-clip">
+            @if ($siteChrome)
+                @include('partials.site.header-home', $siteChrome)
+            @else
+                <header class="sticky top-0 z-50 bg-[#111111] text-tertiary">
+                    <nav class="mx-auto flex h-[70px] max-w-[1200px] items-center justify-between gap-8 px-5 md:px-10" aria-label="Main">
+                        <a href="{{ $isAdminArea ? url('/admin') : $homeUrl }}" class="font-hero text-[22px] font-medium tracking-[-0.02em] text-tertiary">anand dubey<span class="text-primary">.</span></a>
+                        @if ($isAdminArea)
+                            <span class="text-sm uppercase tracking-[0.14em] text-tertiary/50">Admin</span>
                         @endif
+                    </nav>
+                </header>
+            @endif
+
+            <main id="top" class="relative isolate flex flex-1 overflow-hidden bg-black text-tertiary">
+                <img
+                    src="{{ asset('images/pages/contact-hero.webp') }}"
+                    alt=""
+                    decoding="async"
+                    class="absolute inset-0 -z-20 size-full object-cover object-[70%_center] opacity-60"
+                >
+                <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/70 to-black/40 md:bg-gradient-to-r md:from-black/95 md:via-black/70 md:to-black/20"></div>
+
+                <div class="mx-auto flex min-h-[560px] w-full max-w-[1200px] items-end px-5 pb-16 pt-24 md:min-h-[calc(100vh-70px)] md:items-center md:px-10 md:py-20">
+                    <div class="max-w-2xl">
+                        <nav aria-label="Breadcrumb" class="text-sm text-tertiary/60">
+                            <ol class="flex items-center gap-2">
+                                <li><a href="{{ $isAdminArea ? url('/admin') : $homeUrl }}" class="transition-colors hover:text-tertiary">{{ $isAdminArea ? 'Dashboard' : 'Home' }}</a></li>
+                                <li aria-hidden="true">/</li>
+                                <li aria-current="page" class="text-tertiary">Error @yield('code')</li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="mt-6 font-hero font-normal lowercase text-tertiary">
+                            <span class="block text-[clamp(2rem,3.6vw,3.25rem)] leading-none tracking-[-0.05em]">error @yield('code')</span>
+                            <span class="block text-[clamp(3rem,7vw,6rem)] leading-[0.95] tracking-[-0.045em] text-[#eefaff]">@yield('title')</span>
+                        </h1>
+
+                        <p class="mt-6 max-w-xl text-lg leading-snug text-tertiary md:text-xl">@yield('message')</p>
+
+                        <div class="mt-10 flex flex-wrap items-center gap-3">
+                            @hasSection('actions')
+                                @yield('actions')
+                            @elseif ($isAdminArea)
+                                <a href="{{ url('/admin') }}" class="rs-btn-light">Go to dashboard <span aria-hidden="true">➜</span></a>
+                            @else
+                                <a href="{{ $homeUrl }}" class="rs-btn-light">Back to home <span aria-hidden="true">➜</span></a>
+                                <a href="{{ url('/contact') }}" class="rs-btn-ghost">Contact</a>
+                            @endif
+                        </div>
+
+                        <p class="mt-10 text-sm uppercase tracking-[5px] text-tertiary/70">Commercial Laundry · Traditional Businesses · Mentorship</p>
                     </div>
                 </div>
+            </main>
 
-                <p class="text-sm text-white/40">&copy; {{ now()->year }} {{ $siteName }}</p>
-            </div>
-        </main>
+            @if ($siteChrome)
+                @include('partials.site.footer-home', $siteChrome)
+            @else
+                <footer class="bg-[#040404] text-tertiary">
+                    <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-4 border-t border-tertiary/10 px-5 py-8 text-xs uppercase tracking-[0.1em] text-tertiary/40 sm:flex-row sm:justify-between md:px-[50px]">
+                        <span>© {{ now()->year }} Anand Dubey</span>
+                        <a href="#top" class="transition-colors hover:text-tertiary">Back to top ↑</a>
+                    </div>
+                </footer>
+            @endif
+        </div>
+
+        @if ($siteChrome)
+            @livewireScripts
+        @endif
     </body>
 </html>

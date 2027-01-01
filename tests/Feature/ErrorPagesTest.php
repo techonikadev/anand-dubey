@@ -2,19 +2,34 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ErrorPagesTest extends TestCase
 {
-    public function test_missing_site_page_renders_the_branded_404_page(): void
+    use RefreshDatabase;
+
+    public function test_missing_site_page_renders_the_branded_404_page_with_site_header_and_footer(): void
     {
         $this->get('/this-page-does-not-exist')
             ->assertNotFound()
             ->assertSee('Page not found')
             ->assertSee('Back to home')
+            ->assertSee('aria-label="Footer"', false)
             ->assertSee('noindex, nofollow', false);
+    }
+
+    public function test_error_page_still_renders_when_site_settings_cannot_be_loaded(): void
+    {
+        Schema::drop('settings');
+
+        $this->get('/this-page-does-not-exist')
+            ->assertNotFound()
+            ->assertSee('Page not found')
+            ->assertDontSee('aria-label="Footer"', false);
     }
 
     public function test_missing_admin_page_links_back_to_the_dashboard(): void
