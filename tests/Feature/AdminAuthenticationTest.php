@@ -39,6 +39,38 @@ class AdminAuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_admin_is_returned_to_the_admin_page_they_originally_requested(): void
+    {
+        $user = User::factory()->create();
+
+        $this->get(route('admin.settings'))->assertRedirect(route('admin.login'));
+
+        Livewire::test('pages::admin.login')
+            ->set('email', $user->email)
+            ->set('password', 'password')
+            ->call('login')
+            ->assertRedirect(route('admin.settings'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_sign_in_ignores_an_intended_url_outside_the_admin_area(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (['https://evil.example.com/admin', url('/contact'), route('admin.login'), url('/admin-fake')] as $unsafeUrl) {
+            session()->put('url.intended', $unsafeUrl);
+
+            Livewire::test('pages::admin.login')
+                ->set('email', $user->email)
+                ->set('password', 'password')
+                ->call('login')
+                ->assertRedirect(route('admin.dashboard'));
+
+            auth()->logout();
+        }
+    }
+
     public function test_sign_in_fails_with_wrong_password(): void
     {
         $user = User::factory()->create();

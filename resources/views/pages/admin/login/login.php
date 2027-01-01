@@ -52,6 +52,31 @@ new #[Layout('layouts::auth')] #[Title('Sign in')] class extends Component
         RateLimiter::clear($throttleKey);
         session()->regenerate();
 
-        $this->redirectIntended(route('admin.dashboard'));
+        $intendedUrl = session()->pull('url.intended');
+
+        $this->redirect($this->isSafeIntendedUrl($intendedUrl) ? $intendedUrl : route('admin.dashboard'));
+    }
+
+    /**
+     * Only send the admin back to a page inside the admin area on this site, never to the
+     * login page itself, a Livewire endpoint, or another host.
+     */
+    protected function isSafeIntendedUrl(mixed $intendedUrl): bool
+    {
+        if (! is_string($intendedUrl) || $intendedUrl === '') {
+            return false;
+        }
+
+        $intendedHost = parse_url($intendedUrl, PHP_URL_HOST);
+
+        if ($intendedHost !== null && $intendedHost !== request()->getHost()) {
+            return false;
+        }
+
+        $intendedPath = '/'.trim((string) parse_url($intendedUrl, PHP_URL_PATH), '/');
+        $loginPath = '/'.trim((string) parse_url(route('admin.login'), PHP_URL_PATH), '/');
+
+        return ($intendedPath === '/admin' || str_starts_with($intendedPath, '/admin/'))
+            && $intendedPath !== $loginPath;
     }
 };

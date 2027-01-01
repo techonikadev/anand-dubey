@@ -1,0 +1,1 @@
+document.addEventListener(`livewire:init`,()=>{window.Livewire.interceptRequest(({onError:e})=>{e(({response:e,preventDefault:t})=>{e?.status===419&&(t(),window.location.reload())})})});
