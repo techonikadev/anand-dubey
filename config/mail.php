@@ -115,4 +115,17 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Notification Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Every site notification (e.g. new contact-form enquiries) is sent here.
+    | Separate several addresses with commas. When empty, notifications go to
+    | the contact email saved in Admin > Settings.
+    |
+    */
+
+    'notification_address' => env('MAIL_NOTIFICATION_ADDRESS'),
+
 ];

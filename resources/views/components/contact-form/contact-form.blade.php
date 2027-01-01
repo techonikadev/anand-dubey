@@ -11,7 +11,7 @@
             <button type="button" wire:click="startOver" class="rs-btn mt-8">Send another message</button>
         </div>
     @else
-        <form wire:submit="send" class="bg-surface px-6 pt-2 pb-6 text-on-surface md:px-10 md:pt-3 md:pb-8" novalidate>
+        <form wire:submit="send" wire:loading.class="pointer-events-none opacity-70" wire:target="send" class="bg-surface px-6 pt-2 pb-6 text-on-surface md:px-10 md:pt-3 md:pb-8" novalidate>
             <div class="grid gap-5 md:grid-cols-2">
                 <label class="block">
                     <span class="label-sm text-on-surface/70">Name</span>
@@ -52,10 +52,16 @@
             </label>
 
             <div class="mt-8 flex flex-wrap items-center gap-4">
-                <button type="submit" class="rs-btn disabled:opacity-50" wire:loading.attr="disabled" wire:target="send">
+                <button type="submit" class="rs-btn disabled:cursor-wait disabled:opacity-60" wire:loading.attr="disabled" wire:target="send">
                     <span wire:loading.remove wire:target="send">Send message</span>
-                    <span wire:loading wire:target="send">Sending…</span>
-                    <span aria-hidden="true">➜</span>
+                    <span wire:loading.remove wire:target="send" aria-hidden="true">➜</span>
+                    <span wire:loading.flex wire:target="send" class="items-center gap-3" role="status">
+                        <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
+                            <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                        </svg>
+                        Sending…
+                    </span>
                 </button>
 
             </div>

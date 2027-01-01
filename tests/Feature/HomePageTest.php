@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Mail\NewEnquiryReceived;
+use App\Models\Enquiry;
 use App\Support\Profile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -108,5 +111,65 @@ class HomePageTest extends TestCase
             ->assertSet('name', '');
 
         $this->assertDatabaseHas('enquiries', ['email' => 'priya@example.com', 'topic' => 'speaking']);
+    }
+
+    public function test_contact_form_emails_the_enquiry_to_the_notification_address(): void
+    {
+        Mail::fake();
+        config(['mail.notification_address' => 'owner@example.com, team@example.com']);
+
+        Livewire::test('contact-form')
+            ->set('name', 'Priya Shah')
+            ->set('email', 'priya@example.com')
+            ->set('topic', 'media')
+            ->set('message', 'We would like to record a podcast episode with Anand.')
+            ->call('send')
+            ->assertSet('sent', true);
+
+        Mail::assertSent(NewEnquiryReceived::class, function (NewEnquiryReceived $mail): bool {
+            return $mail->hasTo('owner@example.com')
+                && $mail->hasTo('team@example.com')
+                && $mail->hasReplyTo('priya@example.com')
+                && $mail->enquiry->topic === 'media';
+        });
+    }
+
+    public function test_contact_form_falls_back_to_the_contact_email_when_no_notification_address_is_set(): void
+    {
+        Mail::fake();
+        config(['mail.notification_address' => null]);
+
+        Livewire::test('contact-form')
+            ->set('name', 'Priya Shah')
+            ->set('email', 'priya@example.com')
+            ->set('message', 'We would like to invite Anand to speak at our summit.')
+            ->call('send');
+
+        Mail::assertSent(NewEnquiryReceived::class, fn (NewEnquiryReceived $mail): bool => $mail->hasTo(Profile::email()));
+    }
+
+    public function test_enquiry_is_kept_when_the_notification_email_fails(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('SMTP down'));
+
+        Livewire::test('contact-form')
+            ->set('name', 'Priya Shah')
+            ->set('email', 'priya@example.com')
+            ->set('message', 'We would like to invite Anand to speak at our summit.')
+            ->call('send')
+            ->assertSet('sent', true);
+
+        $this->assertDatabaseHas('enquiries', ['email' => 'priya@example.com']);
+    }
+
+    public function test_new_enquiry_email_shows_the_enquiry_details(): void
+    {
+        $enquiry = Enquiry::factory()->create(['name' => 'Priya Shah', 'organisation' => 'IIM Sambalpur', 'message' => 'Keynote invitation for March.']);
+
+        (new NewEnquiryReceived($enquiry))
+            ->assertSeeInHtml('Priya Shah')
+            ->assertSeeInHtml('IIM Sambalpur')
+            ->assertSeeInHtml('Keynote invitation for March.')
+            ->assertSeeInHtml(route('admin.enquiries'));
     }
 }
